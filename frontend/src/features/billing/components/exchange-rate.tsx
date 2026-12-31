@@ -136,7 +136,7 @@ function RateForm({
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && canEdit && submit()}
           placeholder="17.2500"
-          className="h-12 text-2xl font-semibold tabular-nums"
+          className="h-12 text-2xl font-medium tabular-nums"
         />
       </div>
       <DialogFooter>

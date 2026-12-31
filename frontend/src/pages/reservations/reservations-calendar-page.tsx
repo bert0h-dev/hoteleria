@@ -186,7 +186,7 @@ export function ReservationsCalendarPage() {
                         </span>
                         <span
                           className={cn(
-                            'mx-auto mt-0.5 grid size-7 place-items-center rounded-full font-semibold',
+                            'mx-auto mt-0.5 grid size-7 place-items-center rounded-full font-medium',
                             d === today && 'bg-primary text-primary-foreground',
                           )}
                         >
@@ -243,18 +243,18 @@ export function ReservationsCalendarPage() {
                             }
                             title={`${day.available} de ${day.sellable} disponibles`}
                             className={cn(
-                              'flex h-11 w-full flex-col items-center justify-center rounded-lg ring-1 ring-transparent ring-inset transition-all',
+                              'flex h-11 w-full flex-col items-center justify-center rounded-lg ring-1 ring-transparent ring-inset transition-colors',
                               heat(day),
                               !past &&
                                 day.available > 0 &&
-                                'hover:scale-105 hover:shadow-md',
+                                'hover:ring-foreground/30',
                               past && 'opacity-40',
                             )}
                           >
-                            <span className="text-sm leading-none font-bold">
+                            <span className="text-sm leading-none font-medium">
                               {day.available}
                             </span>
-                            <span className="text-[10px] leading-tight opacity-70">
+                            <span className="text-[11px] leading-tight opacity-70">
                               de {day.sellable}
                             </span>
                           </button>
@@ -290,7 +290,7 @@ export function ReservationsCalendarPage() {
               />
             )}
           <span className="ml-auto">
-            Cada celda: habitaciones libres de las vendibles ese día.
+            Cada celda: habitaciones libres de las vendibles ese día
           </span>
         </div>
       </Card>
@@ -363,7 +363,7 @@ function ReservationRow({
           {formatDayTime(r.checkOut)} · {unitLabel(r.modality, r.units)}
         </p>
       </div>
-      <span className="hidden text-sm font-semibold tabular-nums sm:block">
+      <span className="hidden text-sm font-medium tabular-nums sm:block">
         {formatMoney(r.totalAmount)}
       </span>
       <ReservationStatusBadge status={r.status} />

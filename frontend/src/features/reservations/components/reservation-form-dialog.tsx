@@ -319,7 +319,7 @@ function ReservationForm({
                       set({ modality: m, units: m === 'HOURLY' ? 3 : 1 })
                     }
                     className={cn(
-                      'flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-all hover:text-foreground',
+                      'flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
                       s.modality === m &&
                         'bg-background text-foreground shadow-sm',
                     )}
@@ -471,7 +471,7 @@ function ReservationForm({
                       disabled={disabled}
                       onClick={() => set({ roomTypeId: o.roomType.id })}
                       className={cn(
-                        'flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all',
+                        'flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors',
                         !disabled &&
                           'hover:border-primary/50 hover:bg-muted/40',
                         active &&
@@ -493,7 +493,7 @@ function ReservationForm({
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-semibold tabular-nums">
+                        <p className="font-medium tabular-nums">
                           {formatMoney(o.quote.totalAmount)}
                         </p>
                         {o.quote.extrasAmount > 0 && (
@@ -669,7 +669,7 @@ function Section({
 }) {
   return (
     <section className="space-y-3">
-      <h3 className="flex items-center gap-2 text-sm font-semibold">
+      <h3 className="flex items-center gap-2 text-sm font-medium">
         <span className="grid size-5 place-items-center rounded-full bg-primary text-[11px] text-primary-foreground">
           {number}
         </span>
@@ -710,7 +710,7 @@ function Stepper({
         >
           <Minus />
         </Button>
-        <span className="w-6 text-center font-semibold tabular-nums">
+        <span className="w-6 text-center font-medium tabular-nums">
           {value}
         </span>
         <Button

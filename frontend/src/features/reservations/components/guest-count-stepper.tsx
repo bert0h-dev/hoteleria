@@ -65,7 +65,7 @@ function Stepper({
         >
           <Minus />
         </Button>
-        <span className="w-6 text-center font-semibold tabular-nums">
+        <span className="w-6 text-center font-medium tabular-nums">
           {value}
         </span>
         <Button

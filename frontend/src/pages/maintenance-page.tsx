@@ -28,6 +28,7 @@ import {
 import { ReportProblemDialog } from '@/features/maintenance/report-problem-dialog';
 import { getErrorMessage } from '@/lib/api';
 import { formatDayTime, formatRelative } from '@/lib/format';
+import { RoomTag } from '@/features/rooms/components/room-tag';
 import { cn } from '@/lib/utils';
 
 /** Tickets de mantenimiento (ADMIN y recepción). */
@@ -44,7 +45,7 @@ export function MaintenancePage() {
     <div className="space-y-6">
       <PageHeader
         title="Mantenimiento"
-        description="Problemas reportados en habitaciones y áreas del hotel."
+        description="Problemas reportados en habitaciones y áreas del hotel"
         actions={
           <Button onClick={() => setCreating(true)}>
             <Plus />
@@ -128,9 +129,13 @@ function TicketCard({
       )}
     >
       <div className="flex items-start gap-3">
-        <span className="grid min-w-12 shrink-0 place-items-center rounded-xl border-2 px-2 py-2 text-center text-sm font-bold tabular-nums">
-          {t.room ? t.room.number : t.area}
-        </span>
+        {t.room ? (
+          <RoomTag number={t.room.number} size="lg" />
+        ) : (
+          <span className="max-w-24 shrink-0 rounded-lg border px-2 py-2 text-center text-sm font-medium">
+            {t.area}
+          </span>
+        )}
         <div className="min-w-0 flex-1 space-y-1">
           <p className="flex flex-wrap items-center gap-1.5 text-xs">
             <span

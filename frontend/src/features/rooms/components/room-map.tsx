@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, Broom, Wrench } from 'lucide-react';
+import { Crown, Eye, Broom, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   DropdownMenu,
@@ -92,21 +92,20 @@ function RoomTile({
           .filter(Boolean)
           .join(' · ')}
         className={cn(
-          'relative grid aspect-square place-items-center rounded-lg text-sm font-bold text-white tabular-nums shadow-sm transition-all outline-none hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-popup-open:ring-2 data-popup-open:ring-ring data-popup-open:ring-offset-2',
-          style.dot,
-          room.blockOverdue && 'ring-2 ring-destructive ring-offset-2',
+          'relative flex h-14 flex-col items-center justify-center gap-1.5 rounded-lg text-sm font-medium tabular-nums ring-1 outline-offset-2 outline-ring ring-inset hover:ring-2 focus-visible:outline-2 data-popup-open:outline-2',
+          style.badge,
+          room.blockOverdue && 'ring-2 ring-destructive',
           !room.isActive && 'opacity-40',
         )}
       >
+        <span aria-hidden className={cn('size-1.5 rounded-full', style.dot)} />
         {room.number}
-        {guest?.isVip && (
-          <span className="absolute top-0.5 right-1 text-[10px]">★</span>
-        )}
+        {guest?.isVip && <Crown className="absolute top-1 right-1 size-3" />}
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-52">
         <DropdownMenuGroup>
           <DropdownMenuLabel>
-            <span className="block font-semibold text-foreground">
+            <span className="block font-medium text-foreground">
               {room.number} · {room.roomType.name}
             </span>
             <span className="block font-normal">

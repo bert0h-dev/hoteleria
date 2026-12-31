@@ -358,7 +358,7 @@ function Details({ reservation: r }: { reservation: Reservation }) {
           </div>
 
           <div className="border-t bg-muted/20 p-6 md:border-t-0 md:border-l">
-            <h3 className="mb-3 text-sm font-semibold">
+            <h3 className="mb-3 text-sm font-medium">
               Precio (congelado al reservar)
             </h3>
             <PriceSummary

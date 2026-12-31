@@ -13,7 +13,7 @@ export function DocumentNotFound({ message }: { message: string }) {
           <FileX className="size-7" />
         </div>
         <div className="space-y-1">
-          <h1 className="text-xl font-semibold">{message}</h1>
+          <h1 className="text-xl font-medium">{message}</h1>
           <p className="text-sm text-muted-foreground">
             Puede que se haya eliminado o que el enlace sea incorrecto.
           </p>

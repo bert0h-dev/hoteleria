@@ -50,6 +50,7 @@ import { useFolio } from '@/features/billing/billing-api';
 import { PaymentDialog } from '@/features/billing/components/folio-dialogs';
 import { useAuthorizedAction } from '@/features/billing/use-authorized-action';
 import { Textarea } from '@/components/ui/textarea';
+import { RoomTag } from '@/features/rooms/components/room-tag';
 import { cn } from '@/lib/utils';
 
 type DialogProps = {
@@ -135,17 +136,14 @@ function CheckInForm({
     return (
       <>
         <DialogHeader>
-          <DialogTitle>¡Bienvenido, {r.guest.firstName}!</DialogTitle>
+          <DialogTitle>Check-in de {r.guest.firstName} listo</DialogTitle>
           <DialogDescription>
             Habitación <b>{done.room?.number}</b> · salida{' '}
             {formatDayTime(done.checkOut)}
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col items-center gap-4 py-6 text-center">
-          <div className="grid size-16 place-items-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-            <DoorOpen className="size-8" />
-          </div>
-          <p className="text-4xl font-bold tabular-nums">{done.room?.number}</p>
+          {done.room && <RoomTag number={done.room.number} size="xl" />}
           {early && (
             <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
               Entrada anticipada: cargo sugerido de {formatMoney(early.amount)}{' '}
@@ -610,7 +608,7 @@ function CheckOutForm({
                   ? 'Saldo a favor'
                   : 'Cuenta pagada'}
             </p>
-            <p className="text-xl font-bold tabular-nums">
+            <p className="text-xl font-medium tabular-nums">
               {folio ? formatCents(Math.abs(balance)) : '…'}
             </p>
           </div>
@@ -623,9 +621,10 @@ function CheckOutForm({
         </div>
         {suggested.length > 0 && (
           <p className="rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground">
-            Hay {suggested.length} cargo(s) sugerido(s) sin resolver; no están
-            en el saldo. Puedes cobrarlos o condonarlos en la cuenta de la
-            reserva.
+            Hay {suggested.length}{' '}
+            {suggested.length === 1 ? 'cargo sugerido' : 'cargos sugeridos'} sin
+            resolver; no están en el saldo. Puedes cobrarlos o condonarlos en la
+            cuenta de la reserva.
           </p>
         )}
         {balance > 0 && (

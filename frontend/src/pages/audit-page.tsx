@@ -37,7 +37,7 @@ export function AuditPage() {
     <div className="space-y-6">
       <PageHeader
         title="Bitácora"
-        description="Quién hizo qué, cuándo y quién lo autorizó."
+        description="Quién hizo qué, cuándo y quién lo autorizó"
       />
 
       <div className="flex flex-col gap-2 sm:flex-row">

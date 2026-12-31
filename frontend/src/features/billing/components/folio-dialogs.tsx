@@ -208,7 +208,7 @@ function PaymentForm({ folio, onDone }: { folio: Folio; onDone: () => void }) {
               disabled={c === 'USD' && !rate}
               onClick={() => switchCurrency(c)}
               className={cn(
-                'flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium text-muted-foreground transition-all hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
+                'flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
                 currency === c && 'bg-background text-foreground shadow-sm',
               )}
             >
@@ -241,7 +241,7 @@ function PaymentForm({ folio, onDone }: { folio: Folio; onDone: () => void }) {
             inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="h-12 text-2xl font-semibold tabular-nums"
+            className="h-12 text-2xl font-medium tabular-nums"
           />
           {currency === 'USD' && rate && mxnCents !== null && (
             <p className="text-sm text-muted-foreground">

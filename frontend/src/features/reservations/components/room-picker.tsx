@@ -1,8 +1,9 @@
-import { ArrowUpCircle, BedDouble, Sparkles } from 'lucide-react';
+import { ArrowUpCircle, Broom } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { formatRelative } from '@/lib/format';
+import { RoomTag } from '@/features/rooms/components/room-tag';
 import { cn } from '@/lib/utils';
 import type { AssignableRoom } from '../types';
 
@@ -62,7 +63,7 @@ export function RoomPicker({
 
       {upgrades.length > 0 && (
         <div className="space-y-2">
-          <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <ArrowUpCircle className="size-3.5" />
             Mejora de categoría (mismo precio)
           </p>
@@ -115,26 +116,18 @@ function Grid({
             aria-pressed={active}
             onClick={() => onChange(r.id)}
             className={cn(
-              'flex flex-col items-start gap-1 rounded-xl border-2 p-2.5 text-left transition-all hover:-translate-y-0.5 hover:shadow-md',
-              upgrade
-                ? 'border-violet-500/30 bg-violet-500/[0.06]'
-                : 'border-emerald-500/30 bg-emerald-500/[0.06]',
+              'flex flex-col items-start gap-1 rounded-xl border bg-card p-2.5 text-left transition-colors hover:border-foreground/25',
               active && 'border-primary ring-2 ring-primary/30',
             )}
           >
-            <span className="flex w-full items-center justify-between">
-              <span className="text-lg leading-none font-bold tabular-nums">
-                {r.number}
-              </span>
-              <BedDouble className="size-3.5 text-muted-foreground" />
-            </span>
+            <RoomTag number={r.number} status="AVAILABLE" />
             <span className="text-[11px] text-muted-foreground">
               Piso {r.floor}
               {upgrade && ` · ${r.roomType.name}`}
             </span>
             {r.lastCleanedAt && (
-              <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                <Sparkles className="size-2.5" />
+              <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                <Broom className="size-3" />
                 {formatRelative(r.lastCleanedAt)}
               </span>
             )}

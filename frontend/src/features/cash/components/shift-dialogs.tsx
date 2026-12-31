@@ -50,7 +50,7 @@ function MoneyInput({
         placeholder="0.00"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-11 text-lg font-semibold tabular-nums"
+        className="h-11 text-lg font-medium tabular-nums"
       />
     </div>
   );

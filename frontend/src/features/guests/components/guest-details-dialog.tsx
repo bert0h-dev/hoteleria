@@ -133,9 +133,8 @@ function GuestDetails({ guest }: { guest: Guest }) {
 
   return (
     <>
-      <DialogHeader className="relative shrink-0 overflow-hidden border-b p-6">
-        <div className="absolute -top-16 -right-16 size-48 rounded-full bg-brand-glow-1/20 blur-3xl" />
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
+      <DialogHeader className="shrink-0 border-b p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <UserAvatar name={name} className="size-16 text-lg" />
           <div className="min-w-0 flex-1 space-y-1.5">
             <DialogTitle className="flex flex-wrap items-center gap-2 text-lg">
@@ -214,7 +213,7 @@ function GuestDetails({ guest }: { guest: Guest }) {
           )}
 
           <section className="space-y-2">
-            <h3 className="flex items-center gap-2 text-sm font-semibold">
+            <h3 className="flex items-center gap-2 text-sm font-medium">
               <CalendarDays className="size-4 text-primary" />
               Estancias
             </h3>
@@ -261,7 +260,7 @@ function TaxProfiles({ guest }: { guest: Guest }) {
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-semibold">
+        <h3 className="flex items-center gap-2 text-sm font-medium">
           <FileText className="size-4 text-primary" />
           Datos fiscales
         </h3>
@@ -295,10 +294,10 @@ function TaxProfiles({ guest }: { guest: Guest }) {
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="flex items-center gap-2 font-mono text-sm font-semibold">
+                <p className="flex items-center gap-2 font-mono text-sm font-medium">
                   {p.rfc}
                   {p.isDefault && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 font-sans text-[10px] font-medium text-primary">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 font-sans text-[11px] font-medium text-primary">
                       <Star className="size-3" />
                       Predeterminado
                     </span>

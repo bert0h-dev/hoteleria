@@ -7,12 +7,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-brand-from: var(--brand-from);
-  --color-brand-via: var(--brand-via);
-  --color-brand-to: var(--brand-to);
-  --color-brand-deep: var(--brand-deep);
-  --color-brand-glow-1: var(--brand-glow-1);
-  --color-brand-glow-2: var(--brand-glow-2);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --font-heading: var(--font-sans);
@@ -79,8 +73,7 @@
 .theme-transition *::before,
 .theme-transition *::after {
   transition-property:
-    background-color, border-color, color, fill, stroke, box-shadow,
-    --tw-gradient-from, --tw-gradient-via, --tw-gradient-to !important;
+    background-color, border-color, color, fill, stroke, box-shadow !important;
   transition-duration: 400ms !important;
   transition-timing-function: ease !important;
 }

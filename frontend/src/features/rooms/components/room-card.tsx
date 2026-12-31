@@ -1,9 +1,16 @@
 import { useState } from 'react';
-import { AlertTriangle, CalendarClock, LogOut, Broom } from 'lucide-react';
+import {
+  AlertTriangle,
+  CalendarClock,
+  Crown,
+  LogOut,
+  Broom,
+} from 'lucide-react';
 import { formatDay, formatDayTime, formatRelative } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { isBlockingStatus, ROOM_STATUS } from '../room-status';
 import type { Room } from '../types';
+import { RoomTag } from './room-tag';
 
 export function RoomCard({
   room,
@@ -22,32 +29,19 @@ export function RoomCard({
       type="button"
       onClick={onClick}
       className={cn(
-        'group relative flex flex-col gap-3 overflow-hidden rounded-xl border-2 p-3 text-left transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-        style.card,
+        'flex flex-col gap-3 rounded-xl border bg-card p-3 text-left transition-colors hover:border-foreground/25 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
         room.blockOverdue && 'border-destructive/60',
         !room.isActive && 'border-dashed opacity-50',
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-2xl leading-none font-bold tracking-tight tabular-nums">
-          {room.number}
-        </span>
-        <span className="relative flex size-2.5">
-          {room.status === 'CLEANING' && (
-            <span
-              className={cn(
-                'absolute inline-flex size-full animate-ping rounded-full opacity-70',
-                style.dot,
-              )}
-            />
-          )}
-          <span
-            className={cn(
-              'relative inline-flex size-2.5 rounded-full',
-              style.dot,
-            )}
+        <RoomTag number={room.number} status={room.status} size="lg" />
+        {room.currentStay?.guest.isVip && (
+          <Crown
+            className="size-4 text-amber-600 dark:text-amber-400"
+            aria-label="Huésped VIP"
           />
-        </span>
+        )}
       </div>
 
       <div className="min-w-0 space-y-0.5">
@@ -59,9 +53,8 @@ export function RoomCard({
       </div>
 
       {room.currentStay && (
-        <div className="space-y-0.5 rounded-lg bg-background/70 px-2 py-1.5">
-          <p className="truncate text-xs font-semibold">
-            {room.currentStay.guest.isVip && '★ '}
+        <div className="space-y-0.5 rounded-lg bg-muted/60 px-2 py-1.5">
+          <p className="truncate text-xs font-medium">
             {room.currentStay.guest.firstName} {room.currentStay.guest.lastName}
           </p>
           <p

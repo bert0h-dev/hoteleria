@@ -140,7 +140,7 @@ function WeekdayRuleCard({ hotel }: { hotel: Hotel }) {
                 aria-pressed={active}
                 onClick={() => toggle(d.value)}
                 className={cn(
-                  'flex flex-col items-center gap-1 rounded-xl border py-2 text-xs font-medium transition-all hover:bg-muted',
+                  'flex flex-col items-center gap-1 rounded-xl border py-2 text-xs font-medium transition-colors hover:bg-muted',
                   active &&
                     'border-primary bg-primary text-primary-foreground hover:bg-primary/90',
                 )}
@@ -285,19 +285,19 @@ function SeasonsCard() {
                   {p.name}
                   <span
                     className={cn(
-                      'rounded-full px-2 py-0.5 text-xs font-semibold',
+                      'rounded-full px-2 py-0.5 text-xs font-medium',
                       color.soft,
                     )}
                   >
                     {formatPercent(p.adjustmentPercent)}
                   </span>
                   {current && p.isActive && (
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
                       Vigente
                     </span>
                   )}
                   {past && (
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-[11px] text-muted-foreground">
                       Terminada
                     </span>
                   )}
@@ -522,7 +522,7 @@ function SeasonForm({
                 aria-pressed={color === c}
                 onClick={() => setColor(c)}
                 className={cn(
-                  'grid size-8 place-items-center rounded-full text-white ring-offset-2 ring-offset-background transition-transform hover:scale-110',
+                  'grid size-8 place-items-center rounded-full text-white ring-offset-2 ring-offset-background',
                   SEASON_COLORS[c].dot,
                   color === c && 'ring-2 ring-foreground',
                 )}
@@ -627,7 +627,7 @@ function DateTester({ hotel }: { hotel: Hotel }) {
                     : 'Precio base, sin ajuste'}
               </p>
             </div>
-            <p className="text-2xl font-bold tabular-nums">
+            <p className="text-2xl font-medium tabular-nums">
               ${night.rate.toLocaleString('es-MX')}
             </p>
           </div>
