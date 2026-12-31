@@ -6,7 +6,7 @@ import {
   HandCoins,
   History,
   ScrollText,
-  Sparkles,
+  Broom,
   Wallet,
   Wrench,
   LayoutDashboard,
@@ -56,7 +56,7 @@ export const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
     title: 'Operación',
     items: [
       { to: '/habitaciones', label: 'Habitaciones', icon: BedDouble },
-      { to: '/limpieza', label: 'Limpieza', icon: Sparkles },
+      { to: '/limpieza', label: 'Limpieza', icon: Broom },
       {
         to: '/mantenimiento',
         label: 'Mantenimiento',

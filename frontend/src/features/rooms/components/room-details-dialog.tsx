@@ -6,7 +6,7 @@ import {
   Layers,
   Loader2,
   Pencil,
-  Sparkles,
+  Broom,
   StickyNote,
 } from 'lucide-react';
 import { Link } from 'react-router';
@@ -125,7 +125,7 @@ function RoomDetails({
           <dl className="grid grid-cols-2 gap-3 text-sm">
             <Info icon={Layers} label="Piso" value={String(room.floor)} />
             <Info
-              icon={Sparkles}
+              icon={Broom}
               label="Última limpieza"
               value={
                 room.lastCleanedBy && room.lastCleanedAt
@@ -466,7 +466,7 @@ function History({ roomId }: { roomId: string }) {
                   )}
                   {log.cleanedBy && (
                     <p className="mt-0.5 flex items-center gap-1 text-xs text-amber-700 dark:text-amber-300">
-                      <Sparkles className="size-3" />
+                      <Broom className="size-3" />
                       Limpió {log.cleanedBy.name}
                       {log.cleanedAt && ` · ${formatDateTime(log.cleanedAt)}`}
                     </p>

@@ -2,20 +2,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocation, useNavigate } from 'react-router';
-import {
-  AlertCircle,
-  ArrowRight,
-  CalendarCheck,
-  Eye,
-  EyeOff,
-  Loader2,
-  Lock,
-  Mail,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 import { z } from 'zod';
-import { Logo, LogoMark } from '@/components/logo';
+import { Logo } from '@/components/logo';
 import { ThemePicker } from '@/features/theme/theme-picker';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,6 +15,13 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/features/auth/auth-context';
+import {
+  RackLegend,
+  RoomRack,
+  type RackRoom,
+} from '@/features/rooms/components/room-rack';
+import { ROOM_STATUSES } from '@/features/rooms/room-status';
+import type { RoomStatus } from '@/features/rooms/types';
 import { getErrorMessage } from '@/lib/api';
 
 const loginSchema = z.object({
@@ -42,22 +38,31 @@ type LoginValues = z.infer<typeof loginSchema>;
 const CURRENT_YEAR = new Date().getFullYear();
 
 const HIGHLIGHTS = [
-  {
-    icon: CalendarCheck,
-    title: 'Reservas sin fricción',
-    text: 'Disponibilidad en tiempo real y cero dobles reservas.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Operación al día',
-    text: 'Llegadas, salidas y limpieza en un solo lugar.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Acceso por roles',
-    text: 'Cada quien ve exactamente lo que necesita.',
-  },
+  'Disponibilidad en tiempo real, sin dobles reservas',
+  'Llegadas, salidas y limpieza en un solo lugar',
+  'Cada quien ve solo lo que necesita para su puesto',
 ];
+
+// A = disponible, O = ocupada, L = limpieza, M = mantenimiento.
+const SAMPLE_STATUS: Record<string, RoomStatus> = {
+  A: 'AVAILABLE',
+  O: 'OCCUPIED',
+  L: 'CLEANING',
+  M: 'MAINTENANCE',
+};
+const SAMPLE_ROOMS: RackRoom[] = ['OOALOAOA', 'AOOOLAOO', 'OAMOAOLA'].flatMap(
+  (codes, i) =>
+    [...codes].map((code, j) => {
+      const number = String((i + 1) * 100 + j + 1);
+      return { id: number, number, floor: i + 1, status: SAMPLE_STATUS[code] };
+    }),
+);
+const SAMPLE_COUNTS = Object.fromEntries(
+  ROOM_STATUSES.map((s) => [
+    s,
+    SAMPLE_ROOMS.filter((r) => r.status === s).length,
+  ]),
+) as Record<RoomStatus, number>;
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -88,60 +93,33 @@ export function LoginPage() {
 
   return (
     <div className="grid min-h-svh bg-background lg:grid-cols-[1.1fr_1fr]">
-      {/* Panel de marca */}
-      <aside className="relative hidden overflow-hidden bg-brand-deep p-12 text-white lg:flex lg:flex-col">
-        <div className="absolute inset-0 bg-linear-to-br from-brand-from via-brand-via to-brand-deep" />
-        <div className="absolute -top-32 -left-24 size-[28rem] rounded-full bg-brand-glow-1/40 blur-3xl" />
-        <div className="absolute -right-20 bottom-0 size-[32rem] rounded-full bg-brand-glow-2/30 blur-3xl" />
-        <div
-          className="absolute inset-0 opacity-[0.15] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
+      {/* Presentación: el casillero de recepción con datos de muestra */}
+      <aside className="hidden border-r bg-muted/60 p-12 lg:flex lg:flex-col">
+        <Logo />
 
-        <div className="relative flex items-center gap-3">
-          <LogoMark className="bg-white/15 from-white/20 to-white/5 shadow-none ring-white/30 backdrop-blur" />
-          <span className="text-lg font-semibold tracking-tight">
-            Hotelería
-          </span>
-        </div>
+        <div className="my-auto w-full max-w-xl space-y-10 py-10">
+          <h1 className="text-4xl leading-tight font-medium tracking-tight xl:text-5xl xl:leading-tight">
+            Recepción, reservas, habitaciones y cobros en un solo panel
+          </h1>
 
-        <div className="relative my-auto max-w-lg space-y-10">
-          <div className="space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium ring-1 ring-white/20 backdrop-blur">
-              <span className="size-1.5 rounded-full bg-emerald-400" />
-              Sistema de gestión hotelera
-            </span>
-            <h1 className="text-4xl leading-tight font-semibold tracking-tight xl:text-5xl">
-              Tu hotel, en orden y{' '}
-              <span className="bg-linear-to-r from-white to-white/60 bg-clip-text text-transparent">
-                bajo control.
-              </span>
-            </h1>
-            <p className="text-lg text-white/80">
-              Recepción, reservas, habitaciones y cobros desde un mismo panel.
-            </p>
-          </div>
+          <figure className="space-y-3">
+            <div className="space-y-5 rounded-xl bg-card p-6 ring-1 ring-foreground/10">
+              <RoomRack rooms={SAMPLE_ROOMS} />
+              <RackLegend counts={SAMPLE_COUNTS} />
+            </div>
+            <figcaption className="text-xs text-muted-foreground">
+              Casillero con datos de muestra
+            </figcaption>
+          </figure>
 
-          <ul className="space-y-5">
-            {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4">
-                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15 backdrop-blur">
-                  <Icon className="size-5" />
-                </div>
-                <div>
-                  <p className="font-medium">{title}</p>
-                  <p className="text-sm text-white/70">{text}</p>
-                </div>
-              </li>
+          <ul className="space-y-2 text-muted-foreground">
+            {HIGHLIGHTS.map((text) => (
+              <li key={text}>{text}</li>
             ))}
           </ul>
         </div>
 
-        <p className="relative text-sm text-white/60">
+        <p className="text-sm text-muted-foreground">
           © {CURRENT_YEAR} Hotelería
         </p>
       </aside>
@@ -159,11 +137,9 @@ export function LoginPage() {
 
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
           <div className="mb-8 space-y-2">
-            <h2 className="text-3xl font-semibold tracking-tight">
-              Bienvenido de nuevo
-            </h2>
+            <h2 className="text-3xl font-medium">Iniciar sesión</h2>
             <p className="text-muted-foreground">
-              Inicia sesión para continuar con tu turno.
+              Entra con tu correo para continuar con tu turno
             </p>
           </div>
 
@@ -232,7 +208,7 @@ export function LoginPage() {
                 type="submit"
                 size="lg"
                 disabled={isSubmitting}
-                className="group h-11 w-full bg-linear-to-r from-brand-from to-brand-to text-white shadow-lg shadow-brand-from/25 hover:brightness-110"
+                className="h-11 w-full"
               >
                 {isSubmitting ? (
                   <>
@@ -240,10 +216,7 @@ export function LoginPage() {
                     Entrando…
                   </>
                 ) : (
-                  <>
-                    Iniciar sesión
-                    <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
-                  </>
+                  'Entrar'
                 )}
               </Button>
             </FieldGroup>

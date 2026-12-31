@@ -6,7 +6,7 @@ import {
   Loader2,
   Play,
   Plus,
-  Sparkles,
+  Broom,
   Wrench,
   X,
 } from 'lucide-react';
@@ -466,7 +466,7 @@ function StayoverForm({ onDone }: { onDone: () => void }) {
     <>
       <DialogHeader>
         <div className="mb-2 grid size-10 place-items-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400">
-          <Sparkles className="size-5" />
+          <Broom className="size-5" />
         </div>
         <DialogTitle>Pedir repaso</DialogTitle>
         <DialogDescription>

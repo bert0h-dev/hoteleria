@@ -14,21 +14,19 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-6">
       {sections.map((section) => (
-        <div key={section.title} className="space-y-1">
-          <p className="px-3 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase">
+        <div key={section.title} className="space-y-0.5">
+          <p className="px-3 pb-1.5 text-xs text-muted-foreground">
             {section.title}
           </p>
           {section.items.map(({ to, label, icon: Icon, soon }) =>
             soon ? (
               <div
                 key={to}
-                className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground/60"
+                className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground"
               >
                 <Icon className="size-4" />
                 <span className="flex-1">{label}</span>
-                <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium">
-                  Pronto
-                </span>
+                <span className="text-xs">Pronto</span>
               </div>
             ) : (
               <NavLink

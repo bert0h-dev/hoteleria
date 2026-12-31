@@ -110,10 +110,7 @@ function FolioView({ folio }: { folio: Folio }) {
         {billable && (
           <div className="flex flex-wrap gap-2">
             {totals.balanceCents > 0 && (
-              <Button
-                onClick={() => setDialog('pay')}
-                className="shadow-md shadow-primary/20"
-              >
+              <Button onClick={() => setDialog('pay')}>
                 <Wallet />
                 Cobrar
               </Button>

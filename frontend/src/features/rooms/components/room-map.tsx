@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, Sparkles, Wrench } from 'lucide-react';
+import { Eye, Broom, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   DropdownMenu,
@@ -125,7 +125,7 @@ function RoomTile({
             onClick={finishCleaning}
             disabled={changeStatus.isPending}
           >
-            <Sparkles />
+            <Broom />
             {housekeeper ? 'Marcar limpia' : 'Marcar limpia…'}
           </DropdownMenuItem>
         )}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, CalendarClock, LogOut, Sparkles } from 'lucide-react';
+import { AlertTriangle, CalendarClock, LogOut, Broom } from 'lucide-react';
 import { formatDay, formatDayTime, formatRelative } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { isBlockingStatus, ROOM_STATUS } from '../room-status';
@@ -103,7 +103,7 @@ export function RoomCard({
           className="flex items-center gap-1 truncate border-t pt-2 text-[11px] text-muted-foreground"
           title={`Última limpieza: ${room.lastCleanedBy.name}`}
         >
-          <Sparkles className="size-3 shrink-0" />
+          <Broom className="size-3 shrink-0" />
           <span className="truncate">
             {room.lastCleanedBy.name.split(' ')[0]} ·{' '}
             {formatRelative(room.lastCleanedAt)}

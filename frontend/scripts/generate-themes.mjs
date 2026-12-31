@@ -122,7 +122,9 @@ const THEMES = [
 ];
 
 function vars(t, mode) {
-  const [gh, gc] = t.g;
+  // Superficies casi grises: el color vive en el acento y en los estados.
+  const gh = t.g[0];
+  const gc = t.g[1] * 0.4;
   const m = t[mode];
   const [pl, pc, ph] = m.p;
   const fgLight = o(0.99, 0, 0);
@@ -182,8 +184,8 @@ function vars(t, mode) {
     ring: o(mode === 'light' ? Math.min(pl + 0.08, 0.7) : pl, pc, ph),
     'sidebar-primary': primary,
     'sidebar-primary-foreground': pfg,
-    'sidebar-accent': v.accent,
-    'sidebar-accent-foreground': v['accent-foreground'],
+    'sidebar-accent': v.secondary,
+    'sidebar-accent-foreground': v.foreground,
     'sidebar-ring': o(pl, pc, ph),
     'chart-1': primary,
     'chart-2': o(0.65, 0.13, 200),

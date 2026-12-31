@@ -1,26 +1,23 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import type { LucideIcon } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 
-/** Tarjeta de métrica: etiqueta, ícono con tono, valor y nota opcional. */
+/** Tarjeta de métrica: etiqueta, valor y nota opcional. */
 export function StatCard({
-  icon: Icon,
-  tone,
   label,
   value,
   hint,
+  alert,
   to,
   loading,
 }: {
-  icon: LucideIcon;
-  /** Clases de color del ícono, p. ej. `text-sky-600 dark:text-sky-400 bg-sky-500/10`. */
-  tone: string;
   label: string;
   value: ReactNode;
   hint?: ReactNode;
+  /** Pide atención: pinta la nota (o el valor, si no hay nota) en rojo. */
+  alert?: boolean;
   /** Si se indica, la tarjeta entera es un enlace. */
   to?: string;
   loading?: boolean;
@@ -29,31 +26,40 @@ export function StatCard({
     <Card
       className={cn(
         'h-full gap-0 p-4',
-        to && 'transition-colors group-hover:border-primary/40',
+        to && 'transition-colors group-hover:bg-muted/50',
       )}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm text-muted-foreground">{label}</span>
-        <span
+      <p className="text-sm text-muted-foreground">{label}</p>
+      {loading ? (
+        <Skeleton className="mt-1 h-8 w-12" />
+      ) : (
+        <p
           className={cn(
-            'grid size-8 shrink-0 place-items-center rounded-lg',
-            tone,
+            'mt-1 text-2xl font-medium tabular-nums',
+            alert && !hint && 'text-destructive',
           )}
         >
-          <Icon className="size-4" />
-        </span>
-      </div>
-      {loading ? (
-        <Skeleton className="mt-2 h-7 w-12" />
-      ) : (
-        <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>
+          {value}
+        </p>
       )}
-      <p className="h-4 text-xs text-muted-foreground">{hint}</p>
+      {hint && (
+        <p
+          className={cn(
+            'mt-1 text-xs text-muted-foreground',
+            alert && 'text-destructive',
+          )}
+        >
+          {hint}
+        </p>
+      )}
     </Card>
   );
 
   return to ? (
-    <Link to={to} className="group">
+    <Link
+      to={to}
+      className="group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
       {card}
     </Link>
   ) : (
