@@ -153,7 +153,7 @@ function RatesCard() {
                 <span className="text-xs text-muted-foreground">
                   {r.createdBy.name}
                 </span>
-                <span className="font-mono font-semibold">
+                <span className="font-mono font-medium">
                   ${r.rate.toFixed(4)}
                 </span>
               </li>
@@ -225,7 +225,7 @@ function ConceptsCard() {
         )}
         {[...groups.entries()].map(([category, items]) => (
           <div key={category} className="space-y-1.5">
-            <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            <p className="text-xs font-medium text-muted-foreground">
               {category}
             </p>
             <div className="divide-y rounded-xl border">
@@ -238,7 +238,7 @@ function ConceptsCard() {
                   )}
                 >
                   <span className="flex-1 text-sm">{c.name}</span>
-                  <span className="font-semibold tabular-nums">
+                  <span className="font-medium tabular-nums">
                     {formatCents(c.priceCents)}
                   </span>
                   <Switch

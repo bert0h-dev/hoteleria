@@ -24,6 +24,9 @@ export interface DashboardAlert {
   link?: string;
 }
 
+const plural = (n: number, one: string, many: string) =>
+  `${n} ${n === 1 ? one : many}`;
+
 /** Tablero de Inicio: el día en un vistazo. */
 @Injectable()
 export class DashboardService {
@@ -63,7 +66,7 @@ export class DashboardService {
       alerts.unshift({
         kind: 'overdue-departures',
         severity: 'danger',
-        text: `${overdue.length} salida(s) vencida(s) sin check-out`,
+        text: `${plural(overdue.length, 'salida vencida', 'salidas vencidas')} sin check-out`,
         link: '/recepcion',
       });
     }
@@ -232,7 +235,7 @@ export class DashboardService {
       alerts.push({
         kind: 'urgent-tickets',
         severity: 'danger',
-        text: `${urgent} ticket(s) de mantenimiento urgente(s) sin resolver`,
+        text: `${plural(urgent, 'ticket urgente', 'tickets urgentes')} de mantenimiento sin resolver`,
         link: '/mantenimiento',
       });
     }
@@ -241,7 +244,7 @@ export class DashboardService {
       alerts.push({
         kind: 'no-deposit',
         severity: 'warning',
-        text: `${noDeposit} reserva(s) que llegan hoy o mañana aún sin anticipo`,
+        text: `${plural(noDeposit, 'reserva que llega', 'reservas que llegan')} hoy o mañana aún sin anticipo`,
         link: '/reservas/lista',
       });
     }

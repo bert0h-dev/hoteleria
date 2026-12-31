@@ -247,7 +247,7 @@ export function UserFormDialog({
                   isHousekeeping && 'bg-muted/40',
                 )}
               >
-                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                <p className="text-xs font-medium text-muted-foreground">
                   Permisos de cobro
                 </p>
                 {isHousekeeping && (

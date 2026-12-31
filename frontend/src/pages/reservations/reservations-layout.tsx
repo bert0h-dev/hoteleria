@@ -18,7 +18,7 @@ export function ReservationsLayout() {
             end={end}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-all hover:text-foreground',
+                'flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
                 isActive && 'bg-background text-foreground shadow-sm',
               )
             }

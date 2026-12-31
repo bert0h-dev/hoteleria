@@ -132,7 +132,7 @@ export function UsersPage() {
     <div className="space-y-6">
       <PageHeader
         title="Usuarios"
-        description="Administra las cuentas del equipo y sus permisos."
+        description="Administra las cuentas del equipo y sus permisos"
         actions={
           <Button onClick={openCreate}>
             <Plus />
@@ -242,7 +242,7 @@ export function UsersPage() {
                           <p className="flex items-center gap-2 truncate font-medium">
                             {user.name}
                             {isMe && (
-                              <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                              <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[11px] font-medium text-primary">
                                 Tú
                               </span>
                             )}
@@ -258,7 +258,7 @@ export function UsersPage() {
                       {user.canAuthorize && (
                         <span
                           title="Puede autorizar con PIN"
-                          className="ml-1.5 inline-flex items-center rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300"
+                          className="ml-1.5 inline-flex items-center rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
                         >
                           Autoriza
                         </span>

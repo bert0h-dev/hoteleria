@@ -67,7 +67,7 @@ export function ProfilePage() {
     <div className="space-y-6">
       <PageHeader
         title="Mi perfil"
-        description="Tus datos y la seguridad de tu cuenta."
+        description="Tus datos y la seguridad de tu cuenta"
       />
       <ProfileHeader user={user} />
       <div className="grid items-start gap-6 lg:grid-cols-2">
@@ -109,16 +109,10 @@ function ProfileHeader({ user }: { user: User }) {
 
   return (
     <Card className="gap-0 overflow-hidden p-0">
-      <div className="relative h-24 bg-linear-to-br from-brand-from via-brand-via to-brand-to">
-        <div className="absolute -top-10 right-10 size-40 rounded-full bg-brand-glow-1/40 blur-3xl" />
-      </div>
-      <div className="flex flex-col gap-4 px-6 pb-6 sm:flex-row sm:items-end">
-        <UserAvatar
-          name={user.name}
-          className="-mt-10 size-20 text-xl ring-4 ring-card"
-        />
+      <div className="flex items-center gap-4 p-6">
+        <UserAvatar name={user.name} className="size-16 text-lg" />
         <div className="min-w-0 flex-1 space-y-1">
-          <h2 className="truncate text-xl font-semibold">{user.name}</h2>
+          <h2 className="truncate text-xl font-medium">{user.name}</h2>
           <RoleBadge role={user.role} />
         </div>
       </div>

@@ -30,7 +30,7 @@ export function CashHistoryPage() {
     <div className="space-y-6">
       <PageHeader
         title="Cortes de caja"
-        description="Turnos de todo el personal; puedes cerrar los que quedaron abiertos."
+        description="Turnos de todo el personal; puedes cerrar los que quedaron abiertos"
       />
       <div className="flex flex-wrap gap-1.5">
         {FILTERS.map((f) => (

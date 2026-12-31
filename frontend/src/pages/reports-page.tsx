@@ -104,7 +104,7 @@ export function ReportsPage() {
       <div className="print:hidden">
         <PageHeader
           title="Reportes"
-          description="Elige un reporte y el rango de fechas."
+          description="Elige un reporte y el rango de fechas"
           actions={
             <>
               <Button
@@ -229,7 +229,7 @@ function ReportView({
           <Icon className="size-5" />
         </span>
         <div>
-          <h2 className="text-lg font-semibold">{report.title}</h2>
+          <h2 className="text-lg font-medium">{report.title}</h2>
           <p className="text-sm text-muted-foreground">
             Del {formatValue(report.from, 'date')} al{' '}
             {formatValue(report.to, 'date')}
@@ -241,7 +241,7 @@ function ReportView({
         {report.summary.map((s) => (
           <Card key={s.label} className="gap-1 p-4">
             <span className="text-sm text-muted-foreground">{s.label}</span>
-            <span className="text-2xl font-semibold tabular-nums">
+            <span className="text-2xl font-medium tabular-nums">
               {formatValue(s.value, s.type)}
             </span>
           </Card>
@@ -261,7 +261,8 @@ function ReportView({
             <CardTitle className="text-base">
               {section.title}
               <span className="ml-2 text-xs font-normal text-muted-foreground">
-                {section.rows.length} fila(s)
+                {section.rows.length}{' '}
+                {section.rows.length === 1 ? 'fila' : 'filas'}
               </span>
             </CardTitle>
           </CardHeader>
@@ -306,7 +307,7 @@ function ReportView({
                 </tbody>
                 {section.totals && (
                   <tfoot>
-                    <tr className="border-t-2 font-semibold">
+                    <tr className="border-t-2 font-medium">
                       {section.columns.map((c, i) => (
                         <td
                           key={c.key}

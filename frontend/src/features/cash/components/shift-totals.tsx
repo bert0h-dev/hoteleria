@@ -51,10 +51,10 @@ export function ShiftTotalsTable({ totals }: { totals: ShiftTotals }) {
       </tbody>
       <tfoot>
         <tr>
-          <td colSpan={4} className="pt-2 font-semibold">
+          <td colSpan={4} className="pt-2 font-medium">
             Total neto
           </td>
-          <td className="pt-2 text-right font-semibold tabular-nums">
+          <td className="pt-2 text-right font-medium tabular-nums">
             {formatCents(totals.netMxnCents)}
           </td>
         </tr>

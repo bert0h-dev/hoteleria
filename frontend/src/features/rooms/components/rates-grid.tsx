@@ -45,15 +45,15 @@ export function RatesGrid({
             label === 'Noche' && 'border-primary/30 bg-primary/5',
           )}
         >
-          <p className="flex items-center justify-center gap-1 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+          <p className="flex items-center justify-center gap-1 text-[11px] text-muted-foreground">
             <Icon className="size-3" />
             {label}
           </p>
-          <p className="text-sm font-semibold tabular-nums">
+          <p className="text-sm font-medium tabular-nums">
             {formatMoney(value)}
           </p>
           {!compact && hint && (
-            <p className="text-[10px] text-muted-foreground">{hint}</p>
+            <p className="text-[11px] text-muted-foreground">{hint}</p>
           )}
         </div>
       ))}

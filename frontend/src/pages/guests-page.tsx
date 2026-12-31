@@ -66,7 +66,7 @@ export function GuestsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Huéspedes"
-        description="Registro de huéspedes, su contacto y sus datos fiscales."
+        description="Registro de huéspedes, su contacto y sus datos fiscales"
         actions={
           <Button onClick={() => setCreating(true)}>
             <Plus />
@@ -101,7 +101,7 @@ export function GuestsPage() {
                   setPage(1);
                 }}
                 className={cn(
-                  'rounded-md px-3 py-1 text-sm font-medium text-muted-foreground transition-all hover:text-foreground',
+                  'rounded-md px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
                   filter === f.id && 'bg-background text-foreground shadow-sm',
                 )}
               >

@@ -28,7 +28,7 @@ export function ReceivablesPage() {
           <p className="text-sm text-muted-foreground">
             Total por cobrar ({data?.length ?? 0})
           </p>
-          <p className="text-2xl font-semibold tabular-nums">
+          <p className="text-2xl font-medium tabular-nums">
             {formatCents(total)}
           </p>
         </div>
@@ -86,7 +86,7 @@ export function ReceivablesPage() {
                 <td className="px-4 py-3">
                   {r.balanceAuthorizedBy?.name ?? '—'}
                 </td>
-                <td className="px-4 py-3 text-right font-semibold text-amber-700 tabular-nums dark:text-amber-300">
+                <td className="px-4 py-3 text-right font-medium text-amber-700 tabular-nums dark:text-amber-300">
                   {formatCents(r.balanceCents)}
                 </td>
               </tr>

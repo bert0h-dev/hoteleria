@@ -47,6 +47,7 @@ import { useHousekeepers, useRooms } from '@/features/rooms/rooms-api';
 import { ReportProblemDialog } from '@/features/maintenance/report-problem-dialog';
 import { getErrorMessage } from '@/lib/api';
 import { formatRelative } from '@/lib/format';
+import { RoomTag } from '@/features/rooms/components/room-tag';
 import { cn } from '@/lib/utils';
 
 const UNASSIGNED = 'none';
@@ -75,8 +76,8 @@ export function CleaningPage() {
         title={manager ? 'Limpieza' : 'Mis tareas'}
         description={
           manager
-            ? 'Asigna las limpiezas o deja que el personal las tome de la lista.'
-            : 'Toma una habitación, empieza y marca cuando termines.'
+            ? 'Asigna las limpiezas o deja que el personal las tome de la lista'
+            : 'Toma una habitación, empieza y marca cuando termines'
         }
         actions={
           manager && (
@@ -96,13 +97,13 @@ export function CleaningPage() {
             {mine.map((t) => (
               <TaskCard key={t.id} task={t} />
             ))}
-            {mine.length === 0 && <Empty text="No tienes tareas asignadas." />}
+            {mine.length === 0 && <Empty text="No tienes tareas asignadas" />}
           </Section>
           <Section title="Disponibles para tomar" count={free.length}>
             {free.map((t) => (
               <TaskCard key={t.id} task={t} />
             ))}
-            {free.length === 0 && <Empty text="No hay habitaciones libres." />}
+            {free.length === 0 && <Empty text="No hay habitaciones libres" />}
           </Section>
         </>
       )}
@@ -113,7 +114,7 @@ export function CleaningPage() {
             {free.map((t) => (
               <TaskCard key={t.id} task={t} manager />
             ))}
-            {free.length === 0 && <Empty text="Todo está asignado." />}
+            {free.length === 0 && <Empty text="Todo está asignado" />}
           </Section>
           {[...byPerson].map(([name, list]) => (
             <Section key={name} title={name} count={list.length}>
@@ -135,9 +136,7 @@ export function CleaningPage() {
               key={t.id}
               className="flex-row items-center gap-3 p-3 opacity-80"
             >
-              <span className="grid size-10 place-items-center rounded-xl bg-emerald-500/15 font-bold text-emerald-700 tabular-nums dark:text-emerald-300">
-                {t.room.number}
-              </span>
+              <RoomTag number={t.room.number} />
               <span className="flex-1 text-sm">
                 {CLEANING_KINDS[t.kind]} · {t.finishedBy?.name}
                 <span className="block text-xs text-muted-foreground">
@@ -172,9 +171,9 @@ function Section({
 }) {
   return (
     <section className="space-y-2">
-      <h2 className="flex items-center gap-2 text-sm font-semibold">
+      <h2 className="flex items-center gap-2 text-sm font-medium">
         {title}
-        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
+        <span className="font-normal text-muted-foreground tabular-nums">
           {count}
         </span>
       </h2>
@@ -226,16 +225,12 @@ function TaskCard({
       )}
     >
       <div className="flex items-start gap-3">
-        <span
-          className={cn(
-            'grid size-12 shrink-0 place-items-center rounded-xl border-2 text-xl font-bold tabular-nums',
-            t.kind === 'DEPARTURE'
-              ? 'border-amber-500/50 bg-amber-500/10'
-              : 'border-violet-500/50 bg-violet-500/10',
-          )}
-        >
-          {t.room.number}
-        </span>
+        {/* Salida: habitación sucia. Repaso: sigue ocupada, va neutro. */}
+        <RoomTag
+          number={t.room.number}
+          status={t.kind === 'DEPARTURE' ? 'CLEANING' : undefined}
+          size="lg"
+        />
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-center gap-1.5 font-medium">
             {CLEANING_KINDS[t.kind]}

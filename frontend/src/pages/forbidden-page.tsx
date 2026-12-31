@@ -9,7 +9,7 @@ export function ForbiddenPage() {
         <ShieldX className="size-7" />
       </div>
       <div className="space-y-1">
-        <h1 className="text-xl font-semibold">Sin acceso</h1>
+        <h1 className="text-xl font-medium">Sin acceso</h1>
         <p className="max-w-sm text-sm text-muted-foreground">
           Tu rol no tiene permiso para ver esta sección. Si crees que es un
           error, habla con un administrador.

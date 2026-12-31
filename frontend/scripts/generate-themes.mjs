@@ -5,119 +5,55 @@ import fs from 'node:fs';
 const o = (l, c, h, a) =>
   `oklch(${+l.toFixed(3)} ${+c.toFixed(3)} ${+h.toFixed(1)}${a != null ? ` / ${a}%` : ''})`;
 
-// p = primario; g = grises (tono, croma); brand = degradado (from, via, to, deep, glow1, glow2)
+// p = primario; g = grises (tono, croma)
 const THEMES = [
   {
     id: 'indigo',
     light: { p: [0.52, 0.22, 278], pfg: 'light' },
     dark: { p: [0.68, 0.17, 280], pfg: 'dark' },
     g: [275, 0.012],
-    brand: [
-      [0.56, 0.24, 293],
-      [0.49, 0.22, 275],
-      [0.42, 0.2, 268],
-      [0.26, 0.11, 275],
-      [0.68, 0.25, 320],
-      [0.7, 0.15, 230],
-    ],
   },
   {
     id: 'emerald',
     light: { p: [0.5, 0.13, 163], pfg: 'light' },
     dark: { p: [0.74, 0.15, 162], pfg: 'dark' },
     g: [170, 0.01],
-    brand: [
-      [0.62, 0.15, 165],
-      [0.53, 0.12, 178],
-      [0.45, 0.09, 190],
-      [0.25, 0.05, 185],
-      [0.82, 0.16, 140],
-      [0.7, 0.12, 210],
-    ],
   },
   {
     id: 'ruby',
     light: { p: [0.53, 0.21, 20], pfg: 'light' },
     dark: { p: [0.68, 0.19, 18], pfg: 'dark' },
     g: [20, 0.01],
-    brand: [
-      [0.58, 0.22, 25],
-      [0.48, 0.2, 10],
-      [0.4, 0.17, 0],
-      [0.22, 0.08, 10],
-      [0.7, 0.2, 40],
-      [0.62, 0.22, 340],
-    ],
   },
   {
     id: 'ocean',
     light: { p: [0.53, 0.17, 250], pfg: 'light' },
     dark: { p: [0.7, 0.14, 240], pfg: 'dark' },
     g: [240, 0.014],
-    brand: [
-      [0.6, 0.15, 228],
-      [0.53, 0.17, 248],
-      [0.42, 0.16, 262],
-      [0.24, 0.08, 255],
-      [0.8, 0.12, 195],
-      [0.6, 0.18, 280],
-    ],
   },
   {
     id: 'graphite',
     light: { p: [0.29, 0.01, 260], pfg: 'light' },
     dark: { p: [0.9, 0.006, 260], pfg: 'dark' },
     g: [260, 0.006],
-    brand: [
-      [0.45, 0.012, 260],
-      [0.33, 0.01, 260],
-      [0.24, 0.008, 260],
-      [0.17, 0.006, 260],
-      [0.75, 0.02, 250],
-      [0.6, 0.03, 220],
-    ],
   },
   {
     id: 'amber',
     light: { p: [0.55, 0.16, 50], pfg: 'light' },
     dark: { p: [0.78, 0.15, 70], pfg: 'dark' },
     g: [60, 0.012],
-    brand: [
-      [0.64, 0.17, 60],
-      [0.58, 0.17, 45],
-      [0.48, 0.15, 35],
-      [0.25, 0.06, 40],
-      [0.85, 0.15, 90],
-      [0.65, 0.2, 25],
-    ],
   },
   {
     id: 'orchid',
     light: { p: [0.54, 0.22, 325], pfg: 'light' },
     dark: { p: [0.72, 0.18, 325], pfg: 'dark' },
     g: [320, 0.012],
-    brand: [
-      [0.6, 0.24, 335],
-      [0.5, 0.23, 315],
-      [0.42, 0.2, 300],
-      [0.23, 0.1, 305],
-      [0.75, 0.18, 0],
-      [0.65, 0.2, 280],
-    ],
   },
   {
     id: 'midnight',
     light: { p: [0.33, 0.1, 265], pfg: 'light' },
     dark: { p: [0.82, 0.13, 85], pfg: 'dark' },
     g: [265, 0.014],
-    brand: [
-      [0.36, 0.1, 265],
-      [0.27, 0.08, 268],
-      [0.2, 0.06, 270],
-      [0.14, 0.04, 270],
-      [0.82, 0.14, 85],
-      [0.5, 0.12, 260],
-    ],
   },
 ];
 
@@ -193,15 +129,6 @@ function vars(t, mode) {
     'chart-4': o(0.78, 0.15, 75),
     'chart-5': o(0.65, 0.2, 15),
   });
-  const [from, via, to, deep, g1, g2] = t.brand;
-  Object.assign(v, {
-    'brand-from': o(...from),
-    'brand-via': o(...via),
-    'brand-to': o(...to),
-    'brand-deep': o(...deep),
-    'brand-glow-1': o(...g1),
-    'brand-glow-2': o(...g2),
-  });
   return v;
 }
 
@@ -253,16 +180,6 @@ for (const t of THEMES) {
         );
       }
     }
-    // Texto blanco sobre el degradado de marca (login, banner, botones).
-    for (const k of ['brand-from', 'brand-via', 'brand-to']) {
-      const r = ratio('oklch(1 0 0)', v[k]);
-      if (r < 3) {
-        failures++;
-        report.push(
-          `✗ ${t.id}/${mode}: blanco sobre ${k} = ${r.toFixed(2)} (mín 3)`,
-        );
-      }
-    }
   }
 }
 
@@ -273,7 +190,7 @@ const block = (sel, v) =>
 const css = [
   '/*',
   ' * Temas de color. ARCHIVO GENERADO: los valores salen de unos pocos',
-  ' * parámetros por tema (tono, croma, grises y degradado de marca) y se',
+  ' * parámetros por tema (tono, croma y grises) y se',
   ' * verificó el contraste WCAG de cada combinación en modo claro y oscuro.',
   ' *',
   ' * El tema se elige con data-theme en <html> (o en cualquier contenedor,',
@@ -296,7 +213,7 @@ const css = [
 
 console.log(report.join('\n') || 'Contraste OK en todos los temas y modos.');
 console.log(
-  `Combinaciones revisadas: ${THEMES.length * 2 * (PAIRS.length + 3)}, fallos: ${failures}`,
+  `Combinaciones revisadas: ${THEMES.length * 2 * PAIRS.length}, fallos: ${failures}`,
 );
 const out = process.argv[2] ?? 'src/styles/themes.css';
 if (failures > 0) process.exitCode = 1;

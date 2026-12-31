@@ -99,7 +99,7 @@ function FolioView({ folio }: { folio: Folio }) {
                 ? 'Saldo a favor del huésped'
                 : 'Cuenta pagada'}
           </p>
-          <p className="text-3xl font-bold tabular-nums">
+          <p className="text-3xl font-medium tabular-nums">
             {formatCents(Math.abs(totals.balanceCents))}
           </p>
           <p className="text-xs text-muted-foreground">
@@ -169,7 +169,7 @@ function FolioView({ folio }: { folio: Folio }) {
       {/* Cargos sugeridos */}
       {suggested.length > 0 && (
         <section className="space-y-2">
-          <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <h3 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <Clock className="size-3.5" />
             Cargos sugeridos
           </h3>
@@ -179,7 +179,7 @@ function FolioView({ folio }: { folio: Folio }) {
               className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/5 p-3"
             >
               <span className="flex-1 text-sm">{c.description}</span>
-              <span className="font-semibold tabular-nums">
+              <span className="font-medium tabular-nums">
                 {formatCents(c.amount * 100)}
               </span>
               {billable && (
@@ -208,7 +208,7 @@ function FolioView({ folio }: { folio: Folio }) {
 
       {/* Movimientos */}
       <section className="space-y-2">
-        <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <h3 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <ReceiptText className="size-3.5" />
           Movimientos
         </h3>
@@ -255,7 +255,7 @@ function FolioView({ folio }: { folio: Folio }) {
                 amount={0}
               />
             ))}
-          <div className="flex justify-between bg-muted/40 px-3 py-2 text-sm font-semibold">
+          <div className="flex justify-between bg-muted/40 px-3 py-2 text-sm font-medium">
             <span>Total</span>
             <span className="tabular-nums">{formatCents(totals.netCents)}</span>
           </div>
@@ -264,7 +264,7 @@ function FolioView({ folio }: { folio: Folio }) {
 
       {/* Pagos */}
       <section className="space-y-2">
-        <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <h3 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <Wallet className="size-3.5" />
           Pagos
         </h3>
@@ -309,7 +309,7 @@ function FolioView({ folio }: { folio: Folio }) {
                 </div>
                 <span
                   className={cn(
-                    'font-semibold tabular-nums',
+                    'font-medium tabular-nums',
                     p.kind === 'REFUND' && 'text-rose-600 dark:text-rose-400',
                   )}
                 >

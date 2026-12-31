@@ -72,7 +72,7 @@ export function CashPage() {
             <Wallet className="size-7" />
           </div>
           <div className="space-y-1">
-            <p className="text-lg font-semibold">Tu caja está cerrada</p>
+            <p className="text-lg font-medium">Tu caja está cerrada</p>
             <p className="text-sm text-muted-foreground">
               Abre tu turno con el fondo inicial en pesos y dólares.
             </p>
@@ -188,7 +188,7 @@ function Stat({
       className={cn('gap-1 p-4', strong && 'border-primary/40 bg-primary/5')}
     >
       <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="text-2xl font-semibold tabular-nums">{value}</span>
+      <span className="text-2xl font-medium tabular-nums">{value}</span>
     </Card>
   );
 }

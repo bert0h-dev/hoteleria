@@ -259,7 +259,7 @@ export function GuestFormDialog({
   );
 
   const section = (title: string) => (
-    <p className="col-span-full -mb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+    <p className="col-span-full -mb-1 text-xs font-medium text-muted-foreground">
       {title}
     </p>
   );

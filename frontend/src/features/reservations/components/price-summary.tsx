@@ -71,8 +71,8 @@ export function PriceSummary({
         />
       )}
       <div className="flex items-baseline justify-between border-t pt-2">
-        <dt className="font-semibold">Total</dt>
-        <dd className="text-xl font-bold">{formatMoney(totalAmount)}</dd>
+        <dt className="font-medium">Total</dt>
+        <dd className="text-xl font-medium">{formatMoney(totalAmount)}</dd>
       </div>
       <p className="text-right text-xs text-muted-foreground">
         Incluye IVA {formatMoneyCents(detail.taxes.vat)} e ISH{' '}

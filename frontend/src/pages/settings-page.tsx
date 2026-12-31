@@ -78,7 +78,7 @@ export function SettingsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Configuración"
-        description="Datos del hotel, tarifas, horarios y temporadas."
+        description="Datos del hotel, tarifas, horarios y temporadas"
       />
 
       <nav className="flex gap-1 overflow-x-auto rounded-xl border bg-muted/50 p-1 sm:inline-flex">
@@ -89,7 +89,7 @@ export function SettingsPage() {
             aria-pressed={tab === id}
             onClick={() => setParams({ tab: id }, { replace: true })}
             className={cn(
-              'flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-all hover:text-foreground',
+              'flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground',
               tab === id && 'bg-background text-foreground shadow-sm',
             )}
           >
@@ -279,7 +279,7 @@ function RatesForm({ hotel }: { hotel: Hotel }) {
 
           <div className="space-y-4 border-t pt-6">
             <div>
-              <p className="flex items-center gap-2 text-sm font-semibold">
+              <p className="flex items-center gap-2 text-sm font-medium">
                 <Receipt className="size-4 text-primary" />
                 Impuestos y huéspedes
               </p>
@@ -413,9 +413,9 @@ function LiveCalculator({
   const dayFrom = valid ? hoursUntilDayRate(sample, settings) : null;
 
   return (
-    <div className="space-y-4 rounded-xl border bg-linear-to-br from-brand-from/[0.07] to-brand-to/[0.03] p-4">
+    <div className="space-y-4 rounded-xl border bg-muted/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-semibold">
+        <p className="flex items-center gap-2 text-sm font-medium">
           <Calculator className="size-4 text-primary" />
           Calculadora de ejemplo
         </p>
@@ -486,7 +486,7 @@ function Example({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-2 text-muted-foreground">
       <span className="mt-2 size-1 shrink-0 rounded-full bg-primary" />
-      <span className="[&_b]:font-semibold [&_b]:text-foreground">
+      <span className="[&_b]:font-medium [&_b]:text-foreground">
         {children}
       </span>
     </li>

@@ -15,7 +15,7 @@ export function RoomTag({
 }: {
   number: string;
   status?: RoomStatus;
-  size?: 'default' | 'lg';
+  size?: 'default' | 'lg' | 'xl';
   className?: string;
 }) {
   const style = status && ROOM_STATUS[status];
@@ -25,6 +25,7 @@ export function RoomTag({
         'inline-flex shrink-0 flex-col items-center gap-1 rounded-lg px-2 pt-1.5 pb-1 leading-5 font-medium tabular-nums ring-1 ring-inset',
         size === 'default' && 'min-w-11 text-sm',
         size === 'lg' && 'min-w-12 text-base',
+        size === 'xl' && 'min-w-16 gap-2 rounded-xl px-3 pt-2.5 pb-2 text-2xl',
         style ? style.badge : 'bg-muted text-foreground ring-foreground/10',
         className,
       )}

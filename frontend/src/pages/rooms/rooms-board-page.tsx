@@ -110,7 +110,7 @@ export function RoomsBoardPage() {
     <div className="space-y-6">
       <PageHeader
         title="Habitaciones"
-        description="Estado en tiempo real de todas las habitaciones del hotel."
+        description="Estado en tiempo real de todas las habitaciones del hotel"
         actions={
           isAdmin && (
             <Button onClick={openCreate}>
@@ -124,7 +124,7 @@ export function RoomsBoardPage() {
       {/* Contadores por estado (también filtran) */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {ROOM_STATUSES.map((s) => {
-          const { label, icon: Icon, dot } = ROOM_STATUS[s];
+          const { label, dot } = ROOM_STATUS[s];
           const active = status === s;
           return (
             <button
@@ -133,37 +133,20 @@ export function RoomsBoardPage() {
               onClick={() => setStatus(active ? null : s)}
               aria-pressed={active}
               className={cn(
-                'group relative overflow-hidden rounded-xl border bg-card p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md',
+                'rounded-xl border bg-card p-4 text-left transition-colors hover:border-foreground/25',
                 active && 'border-primary ring-2 ring-primary/25',
               )}
             >
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">{label}</span>
-                <span
-                  className={cn(
-                    'grid size-7 place-items-center rounded-lg text-white',
-                    dot,
-                  )}
-                >
-                  <Icon className="size-3.5" />
-                </span>
-              </div>
+              <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className={cn('size-2 rounded-full', dot)} />
+                {label}
+              </span>
               {summary.isLoading ? (
-                <Skeleton className="mt-2 h-8 w-10" />
+                <Skeleton className="mt-1 h-8 w-10" />
               ) : (
-                <p className="mt-1 text-3xl font-semibold tabular-nums">
+                <p className="mt-1 text-2xl font-medium tabular-nums">
                   {summary.data?.byStatus[s] ?? 0}
                 </p>
-              )}
-              {summary.data && summary.data.total > 0 && (
-                <div className="mt-3 h-1 overflow-hidden rounded-full bg-muted">
-                  <div
-                    className={cn('h-full rounded-full transition-all', dot)}
-                    style={{
-                      width: `${((summary.data.byStatus[s] ?? 0) / summary.data.total) * 100}%`,
-                    }}
-                  />
-                </div>
               )}
             </button>
           );
@@ -313,10 +296,10 @@ export function RoomsBoardPage() {
         {floors.map(([floor, floorRooms]) => (
           <section key={floor} className="space-y-3">
             <div className="flex items-center gap-3">
-              <h2 className="text-sm font-semibold">
+              <h2 className="text-sm font-medium">
                 {floor === 0 ? 'Planta baja' : `Piso ${floor}`}
               </h2>
-              <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+              <span className="text-sm text-muted-foreground tabular-nums">
                 {floorRooms.length}
               </span>
               <div className="h-px flex-1 bg-border" />

@@ -40,6 +40,7 @@ import {
   formatRelative,
   todayInHotel,
 } from '@/lib/format';
+import { RoomTag } from './room-tag';
 import { cn } from '@/lib/utils';
 import {
   allowedTargets,
@@ -90,21 +91,12 @@ function RoomDetails({
   onEdit?: (room: Room) => void;
 }) {
   const { user, hasRole } = useAuth();
-  const style = ROOM_STATUS[room.status];
 
   return (
     <>
-      <DialogHeader className="relative shrink-0 overflow-hidden border-b p-6">
-        <div
-          className={cn(
-            'absolute -top-16 -right-16 size-48 rounded-full opacity-20 blur-3xl',
-            style.dot,
-          )}
-        />
-        <div className="relative flex items-center gap-4">
-          <div className="grid size-16 place-items-center rounded-2xl border-2 bg-background text-2xl font-bold tabular-nums">
-            {room.number}
-          </div>
+      <DialogHeader className="shrink-0 border-b p-6">
+        <div className="flex items-center gap-4">
+          <RoomTag number={room.number} status={room.status} size="xl" />
           <div className="min-w-0 flex-1 space-y-1.5">
             <DialogTitle className="text-lg">
               Habitación {room.number}
@@ -150,7 +142,7 @@ function RoomDetails({
 
           {room.currentStay && (
             <div className="space-y-2 rounded-xl border border-rose-500/30 bg-rose-500/5 p-4">
-              <p className="text-xs font-semibold tracking-wider text-rose-700 uppercase dark:text-rose-300">
+              <p className="text-xs font-medium text-rose-700 dark:text-rose-300">
                 Huésped en casa
               </p>
               <p className="font-medium">
@@ -287,7 +279,7 @@ function StatusChanger({
 
   return (
     <section className="space-y-3 rounded-xl border p-4">
-      <h3 className="text-sm font-semibold">Cambiar estado</h3>
+      <h3 className="text-sm font-medium">Cambiar estado</h3>
       <div className="grid grid-cols-2 gap-2">
         {targets.map((s) => {
           const { label, icon: Icon, dot } = ROOM_STATUS[s];
@@ -306,7 +298,7 @@ function StatusChanger({
               }}
               aria-pressed={active}
               className={cn(
-                'flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-all hover:bg-muted',
+                'flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors hover:bg-muted',
                 active && 'border-primary bg-primary/5 ring-2 ring-primary/20',
               )}
             >
@@ -401,7 +393,7 @@ function History({ roomId }: { roomId: string }) {
 
   return (
     <section className="space-y-3">
-      <h3 className="flex items-center gap-2 text-sm font-semibold">
+      <h3 className="flex items-center gap-2 text-sm font-medium">
         Historial
         {!!data?.length && (
           <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">

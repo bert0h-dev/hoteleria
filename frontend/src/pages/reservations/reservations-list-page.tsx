@@ -67,7 +67,7 @@ export function ReservationsListPage() {
     <div className="space-y-6">
       <PageHeader
         title="Reservas"
-        description="Busca por folio, nombre o teléfono del huésped."
+        description="Busca por folio, nombre o teléfono del huésped"
         actions={
           <Button onClick={() => setPreset({})}>
             <Plus />
@@ -211,7 +211,7 @@ export function ReservationsListPage() {
                       </span>
                     )}
                   </TableCell>
-                  <TableCell className="text-right font-semibold tabular-nums">
+                  <TableCell className="text-right font-medium tabular-nums">
                     {formatMoney(r.totalAmount)}
                   </TableCell>
                   <TableCell className="pr-4">

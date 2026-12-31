@@ -30,7 +30,7 @@ export function TaxBreakdown({
           <dd>{formatMoneyCents(r.value)}</dd>
         </div>
       ))}
-      <div className="flex justify-between border-t pt-1 font-semibold">
+      <div className="flex justify-between border-t pt-1 font-medium">
         <dt>Total (impuestos incluidos)</dt>
         <dd>{formatMoneyCents(b.total)}</dd>
       </div>

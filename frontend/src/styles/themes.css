@@ -1,6 +1,6 @@
 /*
  * Temas de color. ARCHIVO GENERADO: los valores salen de unos pocos
- * parámetros por tema (tono, croma, grises y degradado de marca) y se
+ * parámetros por tema (tono, croma y grises) y se
  * verificó el contraste WCAG de cada combinación en modo claro y oscuro.
  *
  * El tema se elige con data-theme en <html> (o en cualquier contenedor,
@@ -42,12 +42,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.56 0.24 293);
-  --brand-via: oklch(0.49 0.22 275);
-  --brand-to: oklch(0.42 0.2 268);
-  --brand-deep: oklch(0.26 0.11 275);
-  --brand-glow-1: oklch(0.68 0.25 320);
-  --brand-glow-2: oklch(0.7 0.15 230);
 }
 
 .dark,
@@ -86,12 +80,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.56 0.24 293);
-  --brand-via: oklch(0.49 0.22 275);
-  --brand-to: oklch(0.42 0.2 268);
-  --brand-deep: oklch(0.26 0.11 275);
-  --brand-glow-1: oklch(0.68 0.25 320);
-  --brand-glow-2: oklch(0.7 0.15 230);
 }
 
 [data-theme='emerald'] {
@@ -128,12 +116,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.62 0.15 165);
-  --brand-via: oklch(0.53 0.12 178);
-  --brand-to: oklch(0.45 0.09 190);
-  --brand-deep: oklch(0.25 0.05 185);
-  --brand-glow-1: oklch(0.82 0.16 140);
-  --brand-glow-2: oklch(0.7 0.12 210);
 }
 
 .dark[data-theme='emerald'],
@@ -171,12 +153,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.62 0.15 165);
-  --brand-via: oklch(0.53 0.12 178);
-  --brand-to: oklch(0.45 0.09 190);
-  --brand-deep: oklch(0.25 0.05 185);
-  --brand-glow-1: oklch(0.82 0.16 140);
-  --brand-glow-2: oklch(0.7 0.12 210);
 }
 
 [data-theme='ruby'] {
@@ -213,12 +189,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.58 0.22 25);
-  --brand-via: oklch(0.48 0.2 10);
-  --brand-to: oklch(0.4 0.17 0);
-  --brand-deep: oklch(0.22 0.08 10);
-  --brand-glow-1: oklch(0.7 0.2 40);
-  --brand-glow-2: oklch(0.62 0.22 340);
 }
 
 .dark[data-theme='ruby'],
@@ -256,12 +226,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.58 0.22 25);
-  --brand-via: oklch(0.48 0.2 10);
-  --brand-to: oklch(0.4 0.17 0);
-  --brand-deep: oklch(0.22 0.08 10);
-  --brand-glow-1: oklch(0.7 0.2 40);
-  --brand-glow-2: oklch(0.62 0.22 340);
 }
 
 [data-theme='ocean'] {
@@ -298,12 +262,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.6 0.15 228);
-  --brand-via: oklch(0.53 0.17 248);
-  --brand-to: oklch(0.42 0.16 262);
-  --brand-deep: oklch(0.24 0.08 255);
-  --brand-glow-1: oklch(0.8 0.12 195);
-  --brand-glow-2: oklch(0.6 0.18 280);
 }
 
 .dark[data-theme='ocean'],
@@ -341,12 +299,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.6 0.15 228);
-  --brand-via: oklch(0.53 0.17 248);
-  --brand-to: oklch(0.42 0.16 262);
-  --brand-deep: oklch(0.24 0.08 255);
-  --brand-glow-1: oklch(0.8 0.12 195);
-  --brand-glow-2: oklch(0.6 0.18 280);
 }
 
 [data-theme='graphite'] {
@@ -383,12 +335,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.45 0.012 260);
-  --brand-via: oklch(0.33 0.01 260);
-  --brand-to: oklch(0.24 0.008 260);
-  --brand-deep: oklch(0.17 0.006 260);
-  --brand-glow-1: oklch(0.75 0.02 250);
-  --brand-glow-2: oklch(0.6 0.03 220);
 }
 
 .dark[data-theme='graphite'],
@@ -426,12 +372,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.45 0.012 260);
-  --brand-via: oklch(0.33 0.01 260);
-  --brand-to: oklch(0.24 0.008 260);
-  --brand-deep: oklch(0.17 0.006 260);
-  --brand-glow-1: oklch(0.75 0.02 250);
-  --brand-glow-2: oklch(0.6 0.03 220);
 }
 
 [data-theme='amber'] {
@@ -468,12 +408,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.64 0.17 60);
-  --brand-via: oklch(0.58 0.17 45);
-  --brand-to: oklch(0.48 0.15 35);
-  --brand-deep: oklch(0.25 0.06 40);
-  --brand-glow-1: oklch(0.85 0.15 90);
-  --brand-glow-2: oklch(0.65 0.2 25);
 }
 
 .dark[data-theme='amber'],
@@ -511,12 +445,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.64 0.17 60);
-  --brand-via: oklch(0.58 0.17 45);
-  --brand-to: oklch(0.48 0.15 35);
-  --brand-deep: oklch(0.25 0.06 40);
-  --brand-glow-1: oklch(0.85 0.15 90);
-  --brand-glow-2: oklch(0.65 0.2 25);
 }
 
 [data-theme='orchid'] {
@@ -553,12 +481,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.6 0.24 335);
-  --brand-via: oklch(0.5 0.23 315);
-  --brand-to: oklch(0.42 0.2 300);
-  --brand-deep: oklch(0.23 0.1 305);
-  --brand-glow-1: oklch(0.75 0.18 0);
-  --brand-glow-2: oklch(0.65 0.2 280);
 }
 
 .dark[data-theme='orchid'],
@@ -596,12 +518,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.6 0.24 335);
-  --brand-via: oklch(0.5 0.23 315);
-  --brand-to: oklch(0.42 0.2 300);
-  --brand-deep: oklch(0.23 0.1 305);
-  --brand-glow-1: oklch(0.75 0.18 0);
-  --brand-glow-2: oklch(0.65 0.2 280);
 }
 
 [data-theme='midnight'] {
@@ -638,12 +554,6 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.36 0.1 265);
-  --brand-via: oklch(0.27 0.08 268);
-  --brand-to: oklch(0.2 0.06 270);
-  --brand-deep: oklch(0.14 0.04 270);
-  --brand-glow-1: oklch(0.82 0.14 85);
-  --brand-glow-2: oklch(0.5 0.12 260);
 }
 
 .dark[data-theme='midnight'],
@@ -681,10 +591,4 @@
   --chart-3: oklch(0.7 0.15 160);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.2 15);
-  --brand-from: oklch(0.36 0.1 265);
-  --brand-via: oklch(0.27 0.08 268);
-  --brand-to: oklch(0.2 0.06 270);
-  --brand-deep: oklch(0.14 0.04 270);
-  --brand-glow-1: oklch(0.82 0.14 85);
-  --brand-glow-2: oklch(0.5 0.12 260);
 }
