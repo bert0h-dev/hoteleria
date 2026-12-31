@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  AlertTriangle,
   BedDouble,
   CalendarPlus,
   DoorOpen,
@@ -20,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { StatCard } from '@/components/stat-card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { RoomTag } from '@/features/rooms/components/room-tag';
 import { GuestBadges } from '@/features/guests/components/guest-badges';
 import { ReservationDetailsDialog } from '@/features/reservations/components/reservation-details-dialog';
 import { ReservationFormDialog } from '@/features/reservations/components/reservation-form-dialog';
@@ -74,26 +74,19 @@ export function FrontDeskPage() {
     {
       label: 'Llegadas pendientes',
       value: data?.arrivals.length,
-      icon: LogIn,
-      tone: 'text-sky-600 dark:text-sky-400 bg-sky-500/10',
     },
     {
       label: 'En casa',
       value: inHouse.length,
-      icon: BedDouble,
-      tone: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
     },
     {
       label: 'Salen hoy',
       value: departing.length,
-      icon: LogOut,
-      tone: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
     },
     {
       label: 'Salidas vencidas',
       value: overdue.length,
-      icon: AlertTriangle,
-      tone: 'text-rose-600 dark:text-rose-400 bg-rose-500/10',
+      alert: overdue.length > 0,
     },
   ];
 
@@ -103,10 +96,7 @@ export function FrontDeskPage() {
         title="Recepción"
         description={`Operación del día · ${data ? formatToday(data.today) : ''}`}
         actions={
-          <Button
-            onClick={() => setWalkIn(true)}
-            className="shadow-md shadow-primary/20"
-          >
+          <Button onClick={() => setWalkIn(true)}>
             <UserPlus />
             Llegada sin reserva
           </Button>
@@ -129,7 +119,7 @@ export function FrontDeskPage() {
         <Panel title="Llegadas" icon={LogIn} count={data?.arrivals.length}>
           {isLoading && <Rows />}
           {data?.arrivals.length === 0 && (
-            <Empty text="No hay llegadas pendientes hoy." />
+            <Empty text="No hay llegadas pendientes hoy" />
           )}
           {data?.arrivals.map((r) => {
             const late = todayInHotel(new Date(r.checkIn)) < data.today;
@@ -164,7 +154,7 @@ export function FrontDeskPage() {
         <Panel title="En casa" icon={BedDouble} count={inHouse.length}>
           {isLoading && <Rows />}
           {inHouse.length === 0 && !isLoading && (
-            <Empty text="No hay huéspedes en casa." />
+            <Empty text="No hay huéspedes en casa" />
           )}
           {inHouse.map((r) => (
             <StayRow
@@ -229,6 +219,7 @@ export function FrontDeskPage() {
                     size="icon"
                     variant="ghost"
                     aria-label="Imprimir tarjeta de registro"
+                    nativeButton={false}
                     render={
                       <Link to={`/reservas/${r.id}/registro`} target="_blank" />
                     }
@@ -341,9 +332,9 @@ function Panel({
     <Card className="gap-3">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Icon className="size-4 text-primary" />
+          <Icon className="size-4 text-muted-foreground" />
           {title}
-          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
+          <span className="text-sm font-normal text-muted-foreground tabular-nums">
             {count ?? 0}
           </span>
         </CardTitle>
@@ -377,13 +368,7 @@ function StayRow({
         highlight === 'today' && 'border-amber-500/40 bg-amber-500/5',
       )}
     >
-      {room ? (
-        <div className="grid size-11 shrink-0 place-items-center rounded-xl border-2 bg-background text-lg font-bold tabular-nums">
-          {room}
-        </div>
-      ) : (
-        <UserAvatar name={name} />
-      )}
+      {room ? <RoomTag number={room} size="lg" /> : <UserAvatar name={name} />}
       <button
         type="button"
         onClick={onOpen}
@@ -396,7 +381,7 @@ function StayRow({
             {r.code}
           </span>
         </p>
-        <p className="truncate text-sm text-muted-foreground">{meta}</p>
+        <p className="text-sm text-muted-foreground">{meta}</p>
       </button>
       <div className="flex items-center gap-1">{actions}</div>
     </div>

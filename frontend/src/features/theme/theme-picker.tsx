@@ -38,9 +38,7 @@ export function ThemePicker() {
         </div>
 
         <div className="space-y-3 p-4">
-          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Modo
-          </p>
+          <p className="text-xs text-muted-foreground">Modo</p>
           <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
             {MODES.map(({ id, label, icon: Icon }) => (
               <button
@@ -49,7 +47,7 @@ export function ThemePicker() {
                 onClick={() => setMode(id)}
                 aria-pressed={mode === id}
                 className={cn(
-                  'flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:text-foreground',
+                  'flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground',
                   mode === id && 'bg-background text-foreground shadow-sm',
                 )}
               >
@@ -61,9 +59,7 @@ export function ThemePicker() {
         </div>
 
         <div className="space-y-3 px-4 pb-4">
-          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Color
-          </p>
+          <p className="text-xs text-muted-foreground">Color</p>
           <div className="grid grid-cols-2 gap-2">
             {COLOR_THEMES.map((t) => {
               const active = t.id === colorTheme;
@@ -76,17 +72,17 @@ export function ThemePicker() {
                   // Las variables del tema se aplican solo a esta tarjeta.
                   data-theme={t.id}
                   className={cn(
-                    'group relative overflow-hidden rounded-xl border bg-background text-left transition-all hover:-translate-y-0.5 hover:shadow-md',
+                    'group relative overflow-hidden rounded-xl border bg-background text-left transition-colors hover:border-foreground/25',
                     active && 'border-primary ring-2 ring-primary/30',
                   )}
                 >
                   <ThemePreview />
                   <div className="flex items-center gap-2 px-2.5 py-2">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-foreground">
+                      <p className="truncate text-xs font-medium text-foreground">
                         {t.label}
                       </p>
-                      <p className="truncate text-[10px] text-muted-foreground">
+                      <p className="truncate text-[11px] text-muted-foreground">
                         {t.description}
                       </p>
                     </div>
@@ -111,14 +107,16 @@ function ThemePreview() {
   return (
     <div className="flex h-16 gap-1.5 bg-muted/60 p-1.5">
       <div className="flex w-5 flex-col gap-1 rounded-md bg-sidebar p-1 ring-1 ring-border">
-        <span className="size-3 rounded-sm bg-linear-to-br from-brand-from to-brand-to" />
+        <span className="size-3 rounded-sm bg-primary" />
         <span className="h-1 rounded-full bg-primary" />
         <span className="h-1 rounded-full bg-muted-foreground/30" />
         <span className="h-1 rounded-full bg-muted-foreground/30" />
       </div>
       <div className="flex flex-1 flex-col gap-1">
-        <div className="relative h-6 overflow-hidden rounded-md bg-linear-to-br from-brand-from via-brand-via to-brand-to">
-          <span className="absolute -top-2 -right-1 size-5 rounded-full bg-brand-glow-1/60 blur-sm" />
+        <div className="flex h-6 items-center gap-1 rounded-md bg-card px-1.5 ring-1 ring-border">
+          <span className="h-3 w-2.5 rounded-xs bg-primary/70" />
+          <span className="h-3 w-2.5 rounded-xs bg-muted-foreground/25" />
+          <span className="h-3 w-2.5 rounded-xs bg-muted-foreground/25" />
         </div>
         <div className="flex flex-1 items-center gap-1 rounded-md bg-card px-1.5 ring-1 ring-border">
           <span className="h-1 flex-1 rounded-full bg-muted-foreground/25" />

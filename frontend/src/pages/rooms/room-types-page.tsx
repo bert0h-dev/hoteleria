@@ -35,10 +35,7 @@ export function RoomTypesPage() {
         description="Cada tipo define su precio por noche; las demás tarifas se calculan automáticamente."
         actions={
           isAdmin && (
-            <Button
-              onClick={() => openForm(null)}
-              className="shadow-md shadow-primary/20"
-            >
+            <Button onClick={() => openForm(null)}>
               <Plus />
               Nuevo tipo
             </Button>

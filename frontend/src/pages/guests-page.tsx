@@ -68,10 +68,7 @@ export function GuestsPage() {
         title="Huéspedes"
         description="Registro de huéspedes, su contacto y sus datos fiscales."
         actions={
-          <Button
-            onClick={() => setCreating(true)}
-            className="shadow-md shadow-primary/20"
-          >
+          <Button onClick={() => setCreating(true)}>
             <Plus />
             Nuevo huésped
           </Button>

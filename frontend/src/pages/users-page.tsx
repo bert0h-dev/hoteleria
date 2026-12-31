@@ -134,7 +134,7 @@ export function UsersPage() {
         title="Usuarios"
         description="Administra las cuentas del equipo y sus permisos."
         actions={
-          <Button onClick={openCreate} className="shadow-md shadow-primary/20">
+          <Button onClick={openCreate}>
             <Plus />
             Nuevo usuario
           </Button>

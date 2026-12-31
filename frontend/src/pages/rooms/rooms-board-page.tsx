@@ -113,10 +113,7 @@ export function RoomsBoardPage() {
         description="Estado en tiempo real de todas las habitaciones del hotel."
         actions={
           isAdmin && (
-            <Button
-              onClick={openCreate}
-              className="shadow-md shadow-primary/20"
-            >
+            <Button onClick={openCreate}>
               <Plus />
               Nueva habitación
             </Button>

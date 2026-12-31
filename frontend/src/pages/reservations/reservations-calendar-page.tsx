@@ -69,10 +69,7 @@ export function ReservationsCalendarPage() {
         title="Reservas"
         description="Disponibilidad por tipo de habitación. Haz clic en un día para reservar."
         actions={
-          <Button
-            onClick={() => setPreset({})}
-            className="shadow-md shadow-primary/20"
-          >
+          <Button onClick={() => setPreset({})}>
             <Plus />
             Nueva reserva
           </Button>

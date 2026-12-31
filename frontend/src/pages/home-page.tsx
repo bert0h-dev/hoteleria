@@ -1,18 +1,10 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
 import {
-  Activity,
   AlertTriangle,
-  BedDouble,
   CircleAlert,
   Database,
-  HandCoins,
   Info,
-  LogIn,
-  LogOut,
   Server,
-  Sparkles,
-  Wallet,
   type LucideIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -23,10 +15,10 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { PageHeader } from '@/components/page-header';
 import { StatCard } from '@/components/stat-card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/features/auth/auth-context';
-import { ROLES } from '@/features/auth/roles';
 import { OccupancyChart } from '@/features/dashboard/components/occupancy-chart';
 import {
   useDashboard,
@@ -34,70 +26,40 @@ import {
   type DashboardAlert,
 } from '@/features/dashboard/dashboard-api';
 import { useHealth } from '@/features/health/use-health';
-import { ROOM_STATUS, ROOM_STATUSES } from '@/features/rooms/room-status';
-import { formatCents, formatRelative } from '@/lib/format';
+import { RackLegend, RoomRack } from '@/features/rooms/components/room-rack';
+import { RoomTag } from '@/features/rooms/components/room-tag';
+import { useRooms } from '@/features/rooms/rooms-api';
+import { formatCents, formatRelative, todayInHotel } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-function greeting(hour: number) {
-  if (hour < 12) return 'Buenos días';
-  if (hour < 19) return 'Buenas tardes';
-  return 'Buenas noches';
+const plural = (n: number, one: string, many: string) =>
+  `${n} ${n === 1 ? one : many}`;
+
+/** "2026-12-31" → "Jueves 31 de diciembre". */
+function dayTitle(date: string) {
+  const text = new Date(`${date}T12:00:00Z`)
+    .toLocaleDateString('es-MX', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'UTC',
+    })
+    .replace(',', '');
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 export function HomePage() {
-  const { user, hasRole } = useAuth();
+  const { hasRole } = useAuth();
   const { data, isLoading } = useDashboard();
-  const firstName = user?.name.split(' ')[0];
-  // Se calcula una vez al montar la página.
-  const [{ today, salutation }] = useState(() => {
-    const now = new Date();
-    return {
-      salutation: greeting(now.getHours()),
-      today: new Intl.DateTimeFormat('es-MX', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-      }).format(now),
-    };
-  });
 
   return (
     <div className="space-y-6">
-      {/* Bienvenida */}
-      <section className="relative overflow-hidden rounded-2xl bg-linear-to-br from-brand-from via-brand-via to-brand-to p-6 text-white shadow-xl shadow-brand-from/20 sm:p-8">
-        <div className="absolute -top-20 -right-10 size-72 rounded-full bg-brand-glow-1/30 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/3 size-72 rounded-full bg-brand-glow-2/25 blur-3xl" />
-        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
-            <p className="text-sm text-white/80 capitalize">{today}</p>
-            <h1 className="text-3xl font-semibold tracking-tight">
-              {salutation}, {firstName}
-            </h1>
-            <p className="max-w-xl text-white/80">
-              {user && ROLES[user.role].label} · así va el hotel hoy.
-            </p>
-          </div>
-          {data?.occupancy && (
-            <div className="text-right">
-              <p className="text-5xl font-semibold tabular-nums">
-                {data.occupancy.percent}%
-              </p>
-              <p className="text-sm text-white/80">
-                ocupación · {data.occupancy.occupied} de{' '}
-                {data.occupancy.sellable} habitaciones
-              </p>
-            </div>
-          )}
-          {data?.cleanedToday !== undefined && (
-            <div className="text-right">
-              <p className="text-5xl font-semibold tabular-nums">
-                {data.cleanedToday}
-              </p>
-              <p className="text-sm text-white/80">limpiezas tuyas hoy</p>
-            </div>
-          )}
-        </div>
-      </section>
+      <PageHeader
+        title={dayTitle(data?.today ?? todayInHotel())}
+        description="Así está el hotel ahora"
+      />
+
+      <RackCard data={data} />
 
       {isLoading && (
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -114,37 +76,30 @@ export function HomePage() {
       {data?.frontDesk && data.money && (
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard
-            icon={LogIn}
-            tone="text-sky-600 dark:text-sky-400 bg-sky-500/10"
             label="Llegadas pendientes"
             value={String(data.frontDesk.arrivals)}
             to="/recepcion"
           />
           <StatCard
-            icon={LogOut}
-            tone="text-amber-600 dark:text-amber-400 bg-amber-500/10"
             label="Salidas de hoy"
             value={String(data.frontDesk.departures)}
             hint={
               data.frontDesk.overdue
-                ? `${data.frontDesk.overdue} vencida(s)`
+                ? plural(data.frontDesk.overdue, 'vencida', 'vencidas')
                 : undefined
             }
+            alert={data.frontDesk.overdue > 0}
             to="/recepcion"
           />
           <StatCard
-            icon={Wallet}
-            tone="text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"
             label="Cobrado hoy"
             value={formatCents(data.money.collectedTodayCents)}
             to={hasRole('ADMIN') ? '/caja/cortes' : '/caja'}
           />
           <StatCard
-            icon={HandCoins}
-            tone="text-rose-600 dark:text-rose-400 bg-rose-500/10"
             label="Por cobrar"
             value={formatCents(data.money.receivablesCents)}
-            hint={`${data.money.receivablesCount} cuenta(s)`}
+            hint={plural(data.money.receivablesCount, 'cuenta', 'cuentas')}
             to="/cuentas-por-cobrar"
           />
         </div>
@@ -158,7 +113,7 @@ export function HomePage() {
                 <CardTitle>Ocupación de los próximos 14 días</CardTitle>
                 <CardDescription>
                   Reservas confirmadas y huéspedes en casa sobre habitaciones
-                  vendibles.
+                  vendibles
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -166,8 +121,10 @@ export function HomePage() {
               </CardContent>
             </Card>
           )}
-          <RoomsCard data={data} wide={!data.forecast} />
-          {hasRole('ADMIN') && <SystemStatusCard />}
+          <div className={cn('space-y-6', !data.forecast && 'lg:col-span-3')}>
+            <CleaningCard data={data} />
+            {hasRole('ADMIN') && <SystemStatusCard />}
+          </div>
         </div>
       )}
     </div>
@@ -224,82 +181,131 @@ function Alerts({ alerts }: { alerts: DashboardAlert[] }) {
   );
 }
 
-function RoomsCard({ data, wide }: { data: Dashboard; wide: boolean }) {
-  const { rooms } = data;
-  return (
-    <Card className={cn(wide && 'lg:col-span-3')}>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <BedDouble className="size-4 text-primary" />
-          Habitaciones
-        </CardTitle>
-        <CardDescription>
-          {rooms.total} activas · {rooms.sellable} vendibles hoy
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {/* Barra por estado: los segmentos llevan su etiqueta en la lista. */}
-        <div className="flex h-3 gap-0.5 overflow-hidden rounded-full">
-          {ROOM_STATUSES.filter((s) => rooms.byStatus[s] > 0).map((s) => (
-            <span
-              key={s}
-              className={ROOM_STATUS[s].dot}
-              style={{ flex: rooms.byStatus[s] }}
-              title={`${ROOM_STATUS[s].label}: ${rooms.byStatus[s]}`}
-            />
-          ))}
-        </div>
-        <ul className="space-y-1.5 text-sm">
-          {ROOM_STATUSES.map((s) => (
-            <li key={s} className="flex items-center gap-2">
-              <span
-                className={cn('size-2.5 rounded-full', ROOM_STATUS[s].dot)}
-              />
-              <span className="flex-1">{ROOM_STATUS[s].label}</span>
-              <span className="font-medium tabular-nums">
-                {rooms.byStatus[s]}
-              </span>
-            </li>
-          ))}
-        </ul>
-        {rooms.overdueBlocks > 0 && (
-          <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
-            {rooms.overdueBlocks} bloqueo(s) con fecha de fin vencida
-          </p>
-        )}
+/** Casillero: la cifra del día y todas las habitaciones por piso. */
+function RackCard({ data }: { data?: Dashboard }) {
+  const { data: rooms, isError } = useRooms({});
+  const figure = data?.occupancy
+    ? {
+        value: `${data.occupancy.percent}%`,
+        label: 'de ocupación',
+        note: `${data.occupancy.occupied} de ${data.occupancy.sellable} habitaciones`,
+      }
+    : data?.cleanedToday !== undefined
+      ? {
+          value: String(data.cleanedToday),
+          label: data.cleanedToday === 1 ? 'limpieza tuya' : 'limpiezas tuyas',
+          note: 'hoy',
+        }
+      : null;
 
-        <div className="space-y-2 border-t pt-4">
-          <p className="flex items-center gap-2 text-sm font-medium">
-            <Sparkles className="size-4 text-amber-600 dark:text-amber-400" />
-            Por limpiar ({rooms.toClean.length})
-          </p>
-          {rooms.toClean.length === 0 ? (
+  return (
+    <Card className="gap-0 py-0">
+      <div className="grid lg:grid-cols-[15rem_1fr]">
+        <div className="flex flex-col justify-between gap-6 border-b p-6 lg:border-r lg:border-b-0">
+          {figure ? (
+            <div>
+              <p className="text-5xl font-medium tabular-nums">
+                {figure.value}
+              </p>
+              <p className="mt-2 text-base">{figure.label}</p>
+              <p className="text-sm text-muted-foreground">{figure.note}</p>
+            </div>
+          ) : (
+            <Skeleton className="h-24 w-32" />
+          )}
+          {data && (
             <p className="text-sm text-muted-foreground">
-              Todo limpio por ahora.
+              {plural(data.rooms.total, 'activa', 'activas')} ·{' '}
+              {plural(data.rooms.sellable, 'vendible', 'vendibles')} hoy
+            </p>
+          )}
+        </div>
+        <div className="min-w-0 space-y-5 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <CardTitle>Habitaciones</CardTitle>
+            <Button
+              variant="outline"
+              size="sm"
+              nativeButton={false}
+              render={<Link to="/habitaciones" />}
+            >
+              Ver tablero
+            </Button>
+          </div>
+          {rooms ? (
+            rooms.length > 0 ? (
+              <RoomRack
+                rooms={rooms.map((r) => ({
+                  id: r.id,
+                  number: r.number,
+                  floor: r.floor,
+                  status: r.status,
+                  detail: [
+                    r.roomType.name,
+                    r.currentStay &&
+                      `${r.currentStay.guest.firstName} ${r.currentStay.guest.lastName}`,
+                  ]
+                    .filter(Boolean)
+                    .join(' · '),
+                }))}
+              />
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Aún no hay habitaciones registradas
+              </p>
+            )
+          ) : isError ? (
+            <p className="text-sm text-muted-foreground">
+              No se pudieron cargar las habitaciones
             </p>
           ) : (
-            <div className="flex flex-wrap gap-1.5">
-              {rooms.toClean.map((r) => (
-                <span
-                  key={r.id}
-                  title={`${r.roomType} · desde ${formatRelative(r.since)}`}
-                  className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-sm font-semibold tabular-nums"
-                >
-                  {r.number}
-                </span>
-              ))}
-            </div>
+            <Skeleton className="h-28 w-full" />
           )}
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full"
-            render={<Link to="/habitaciones" />}
-          >
-            Ver tablero de habitaciones
-          </Button>
+          {data && <RackLegend counts={data.rooms.byStatus} />}
         </div>
-      </CardContent>
+      </div>
+    </Card>
+  );
+}
+
+function CleaningCard({ data }: { data: Dashboard }) {
+  const { rooms } = data;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Por limpiar</CardTitle>
+        <CardDescription>
+          {rooms.toClean.length === 0
+            ? 'Todo limpio por ahora'
+            : plural(rooms.toClean.length, 'habitación', 'habitaciones')}
+        </CardDescription>
+      </CardHeader>
+      {(rooms.toClean.length > 0 || rooms.overdueBlocks > 0) && (
+        <CardContent className="space-y-4">
+          {rooms.toClean.length > 0 && (
+            <ul className="space-y-2">
+              {rooms.toClean.map((r) => (
+                <li key={r.id} className="flex items-center gap-3">
+                  <RoomTag number={r.number} status="CLEANING" />
+                  <span className="min-w-0 flex-1 truncate">{r.roomType}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {formatRelative(r.since)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {rooms.overdueBlocks > 0 && (
+            <p className="text-sm text-destructive">
+              {plural(
+                rooms.overdueBlocks,
+                'bloqueo con fecha de fin vencida',
+                'bloqueos con fecha de fin vencida',
+              )}
+            </p>
+          )}
+        </CardContent>
+      )}
     </Card>
   );
 }
@@ -324,11 +330,8 @@ function SystemStatusCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Activity className="size-4 text-primary" />
-          Estado del sistema
-        </CardTitle>
-        <CardDescription>Se actualiza cada 30 segundos.</CardDescription>
+        <CardTitle>Estado del sistema</CardTitle>
+        <CardDescription>Se actualiza cada 30 segundos</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {items.map(({ icon: Icon, label, ok, text }) => (
@@ -345,12 +348,7 @@ function SystemStatusCard() {
                 isLoading && 'text-muted-foreground',
               )}
             >
-              <span className="relative flex size-2">
-                {ok && (
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60" />
-                )}
-                <span className="relative inline-flex size-2 rounded-full bg-current" />
-              </span>
+              <span className="size-2 rounded-full bg-current" />
               {text}
             </span>
           </div>

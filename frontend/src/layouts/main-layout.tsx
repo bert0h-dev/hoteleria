@@ -34,7 +34,7 @@ export function MainLayout() {
         <div className="flex-1 overflow-y-auto px-3 py-4">
           <SidebarNav />
         </div>
-        <div className="m-3 rounded-xl border border-sidebar-border bg-linear-to-br from-brand-from/12 to-brand-to/5 p-4">
+        <div className="border-t border-sidebar-border px-6 py-4">
           <p className="truncate text-sm font-medium">
             {hotel?.name ?? 'Mi hotel'}
           </p>
@@ -62,7 +62,7 @@ export function MainLayout() {
       </Sheet>
 
       <div className="lg:pl-64 print:pl-0">
-        <header className="sticky top-0 z-20 flex print:hidden h-16 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-20 flex print:hidden h-16 items-center gap-3 border-b bg-background px-4 sm:px-6">
           <Button
             variant="ghost"
             size="icon"

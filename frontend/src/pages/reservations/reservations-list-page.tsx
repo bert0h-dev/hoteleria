@@ -69,10 +69,7 @@ export function ReservationsListPage() {
         title="Reservas"
         description="Busca por folio, nombre o teléfono del huésped."
         actions={
-          <Button
-            onClick={() => setPreset({})}
-            className="shadow-md shadow-primary/20"
-          >
+          <Button onClick={() => setPreset({})}>
             <Plus />
             Nueva reserva
           </Button>

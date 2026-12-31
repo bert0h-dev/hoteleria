@@ -5,7 +5,7 @@ import {
   Banknote,
   CalendarRange,
   Percent,
-  Sparkles,
+  Broom,
   TrendingUp,
   Wrench,
   type LucideIcon,
@@ -102,7 +102,7 @@ export const REPORTS: {
     kind: 'housekeeping',
     label: 'Limpieza',
     description: 'Habitaciones limpiadas por usuario',
-    icon: Sparkles,
+    icon: Broom,
     roles: ['ADMIN', 'RECEPTION', 'HOUSEKEEPING'],
   },
   {

@@ -2,7 +2,7 @@ import {
   BedDouble,
   Ban,
   CheckCircle2,
-  Sparkles,
+  Broom,
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
@@ -39,7 +39,7 @@ export const ROOM_STATUS: Record<RoomStatus, StatusStyle> = {
   },
   CLEANING: {
     label: 'Limpieza',
-    icon: Sparkles,
+    icon: Broom,
     dot: 'bg-amber-500',
     badge:
       'bg-amber-500/10 text-amber-700 ring-amber-500/25 dark:text-amber-300',
